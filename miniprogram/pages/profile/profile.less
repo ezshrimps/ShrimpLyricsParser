@@ -1,0 +1,355 @@
+.page {
+  min-height: 100vh;
+  background: @bg;
+  animation: pageFadeIn 120ms ease-out;
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.scroll {
+  height: 100vh;
+}
+
+// ── User card ───────────────────────────────────────────────
+
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 28rpx;
+  padding: 56rpx 32rpx 44rpx 64rpx;
+  background: @card-bg;
+  border-bottom: 1px solid @border;
+}
+
+.avatar-outer {
+  flex-shrink: 0;
+  position: relative;
+  width: 120rpx;
+  height: 120rpx;
+}
+
+.avatar-wrap {
+  width: 120rpx;
+  height: 120rpx;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  line-height: 1;
+
+  &::after { border: none; }
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: @r-full;
+  display: block;
+}
+
+.avatar-placeholder {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: @r-full;
+  background: @border-2;
+  border: 1px solid @border;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-icon {
+  font-size: 56rpx;
+  color: @t5;
+}
+
+.avatar-edit-badge {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: @r-full;
+  background: @amber;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-edit-icon {
+  font-size: 20rpx;
+  color: #000;
+}
+
+.user-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.nickname-input {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: @t0;
+  height: 48rpx;
+  line-height: 48rpx;
+}
+
+.nickname-placeholder {
+  color: @t4;
+  font-weight: 400;
+}
+
+.openid {
+  font-size: 24rpx;
+  color: @amber;
+}
+
+.nickname-unlogged {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: @t4;
+}
+
+// ── Section ─────────────────────────────────────────────────
+
+.section {
+  padding: 40rpx 32rpx 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.section-title {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: @t5;
+  letter-spacing: 0.1em;
+}
+
+.info-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-icon {
+  font-size: 26rpx;
+  color: @t5;
+}
+
+// ── Credits card ────────────────────────────────────────────
+
+.credits-card {
+  background: @card-bg;
+  border: 1px solid @border;
+  border-radius: @r-xl;
+  padding: 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.credits-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24rpx;
+}
+
+.credits-big {
+  font-size: 72rpx;
+  font-weight: 800;
+  color: @amber;
+  line-height: 1;
+
+  &.low { color: @coral; }
+}
+
+.credits-unit {
+  font-size: 28rpx;
+  color: @t3;
+  margin-left: 8rpx;
+}
+
+.credits-recharge-btn {
+  padding: 16rpx 40rpx;
+  border-radius: @r-full;
+  background: linear-gradient(135deg, @amber, #d4a843);
+  transition: opacity @ease;
+
+  &:active { opacity: 0.8; }
+}
+
+.credits-recharge-text {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1a1000;
+}
+
+.credits-warn {
+  background: rgba(232, 99, 74, 0.08);
+  border: 1px solid rgba(232, 99, 74, 0.2);
+  border-radius: @r-md;
+  padding: 16rpx 20rpx;
+}
+
+.credits-warn-text {
+  font-size: 24rpx;
+  color: @coral;
+}
+
+// ── Stats ────────────────────────────────────────────────────
+
+.stats-row {
+  background: @card-bg;
+  border: 1px solid @border;
+  border-radius: @r-xl;
+  padding: 32rpx;
+  display: flex;
+  align-items: center;
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.stat-num {
+  font-size: 48rpx;
+  font-weight: 800;
+  color: @t0;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: @t4;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 64rpx;
+  background: @border;
+}
+
+// ── Redeem card ─────────────────────────────────────────────
+
+.redeem-card {
+  background: @card-bg;
+  border: 1px solid @border;
+  border-radius: @r-xl;
+  padding: 24rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.redeem-input {
+  background: @input-bg;
+  border: 1px solid @border-2;
+  border-radius: @r-md;
+  padding: 24rpx;
+  font-size: 28rpx;
+  color: @t0;
+}
+
+.redeem-placeholder {
+  color: @t5;
+}
+
+.redeem-btn {
+  background: linear-gradient(135deg, @coral, @coral-dark);
+  border-radius: @r-md;
+  padding: 28rpx;
+  text-align: center;
+  transition: opacity @ease;
+
+  &.disabled { opacity: 0.4; }
+  &:active:not(.disabled) { opacity: 0.85; }
+}
+
+.redeem-btn-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #fff;
+}
+
+// ── Menu items ──────────────────────────────────────────────
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  background: @card-bg;
+  border: 1px solid @border;
+  border-radius: @r-xl;
+  padding: 32rpx;
+  transition: background @ease;
+  margin: 0;
+  line-height: normal;
+
+  &::after { border: none; }
+
+  &:active:not(.no-tap) { background: @hover-bg; }
+}
+
+.menu-icon {
+  font-size: 32rpx;
+  color: @amber;
+  width: 40rpx;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.danger-icon { color: @coral; }
+
+.menu-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: @t1;
+}
+
+.danger-text { color: @coral; }
+
+.menu-right {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.menu-badge {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: @amber;
+  background: rgba(238, 193, 112, 0.15);
+  padding: 4rpx 16rpx;
+  border-radius: @r-full;
+}
+
+.menu-sub {
+  font-size: 24rpx;
+  color: @t5;
+}
+
+.status-ok { color: #4caf50; }
+.status-off { color: @t5; }
+
+.menu-chevron {
+  font-size: 40rpx;
+  color: @t5;
+  line-height: 1;
+}

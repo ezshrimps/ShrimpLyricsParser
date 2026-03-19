@@ -1,0 +1,68 @@
+// ============================================================
+// Global LESS Variables — injected into every component via
+// lessSetting.commonUseFilePath: "app.less"
+// ============================================================
+
+// Backgrounds
+@bg:          #0f0f0f;
+@card-bg:     #1a1a1a;
+@input-bg:    #111111;
+@grammar-bg:  #141414;
+@active-bg:   #1f1d18;
+@hover-bg:    #1e1e1e;
+@press-bg:    #252525;
+
+// Borders
+@border:      #2e2e2e;
+@border-2:    #2a2a2a;
+@border-3:    #272727;
+@border-4:    #252525;
+
+// Brand colors
+@coral:       #E8634A;
+@coral-dark:  #cf4f38;
+@coral-light: #f0956c;
+@amber:       #EEC170;
+@cyan:        #38BCD4;
+@pin-color:   #e85d4a;
+
+// Text scale
+@t0: #f0f0f0;   // primary
+@t1: #aaa;      // secondary
+@t2: #888;      // muted
+@t3: #666;      // dim
+@t4: #555;      // darker
+@t5: #444;      // darkest
+@t6: #333;      // ghost
+
+// Radius
+@r-sm:  8rpx;
+@r-md:  16rpx;
+@r-lg:  24rpx;
+@r-xl:  32rpx;
+@r-full: 9999rpx;
+
+// Transition
+@ease: 150ms ease;
+
+// ============================================================
+// Global page styles
+// ============================================================
+page {
+  background: @bg;
+  color: @t0;
+  font-family: -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+// Utility
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mono {
+  font-family: "SF Mono", "Menlo", monospace;
+}

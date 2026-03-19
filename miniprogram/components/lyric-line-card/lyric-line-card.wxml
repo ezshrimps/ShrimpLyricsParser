@@ -1,0 +1,111 @@
+<view class="lyric-card {{isActive ? 'active' : ''}}" id="lyric-card-{{lineIndex}}">
+
+  <!-- Line number -->
+  <text class="line-number">{{lineNumber}}</text>
+
+  <!-- Timestamp + play button (top-right, only when timestamp exists) -->
+  <view wx:if="{{timestamp}}" class="timestamp-row">
+    <text class="time-text">{{timeStr}}</text>
+    <view
+      class="line-play-btn {{isActive ? 'active' : ''}}"
+      bindtap="onPlayButtonTap"
+    >
+      <text class="line-play-icon">{{isPlaying && isActive ? '⏸' : '▶'}}</text>
+    </view>
+  </view>
+
+  <!-- Lyric body -->
+  <view class="lyric-body" bindtap="onCardTap">
+    <!-- Furigana line -->
+    <furigana-line
+      segments="{{lineData.segments}}"
+      highlightText="{{hoveredText}}"
+      mainFontSize="8vw"
+    />
+
+    <!-- Romaji -->
+    <text class="romaji">{{lineData.fullRomaji}}</text>
+
+    <!-- Chinese translation -->
+    <text class="translation">{{lineData.chineseTranslation}}</text>
+  </view>
+
+  <!-- Grammar section trigger / toggle -->
+  <view class="grammar-trigger-row" bindtap="onGrammarButtonTap">
+    <!-- State: loading -->
+    <block wx:if="{{grammarLoading}}">
+      <view class="grammar-trigger-left loading">
+        <text class="spinner">◌</text>
+        <text class="trigger-label">AI 解析中…</text>
+      </view>
+    </block>
+
+    <!-- State: loaded (toggle button) -->
+    <block wx:elif="{{lineData.grammarBreakdown && lineData.grammarBreakdown.length > 0}}">
+      <view class="grammar-trigger-left">
+        <text class="chevron {{grammarExpanded ? 'rotated' : ''}}">›</text>
+        <text class="trigger-label muted">语法解析</text>
+      </view>
+      <view class="count-badge">
+        <text>{{lineData.grammarBreakdown.length}} 项</text>
+      </view>
+    </block>
+
+    <!-- State: error -->
+    <block wx:elif="{{grammarError}}">
+      <view class="grammar-trigger-left error">
+        <text wx:if="{{grammarError === 'retry_free'}}" class="trigger-label">解析异常，点击免费重试 ↺</text>
+        <text wx:elif="{{grammarError === 'credits_empty'}}" class="trigger-label">今日积分已用完</text>
+        <text wx:else class="trigger-label">解析失败，点击重试</text>
+      </view>
+    </block>
+
+    <!-- State: no credits -->
+    <block wx:elif="{{noCredits}}">
+      <view class="grammar-trigger-left disabled">
+        <text class="trigger-label">今日积分已用完</text>
+      </view>
+    </block>
+
+    <!-- State: default — free line -->
+    <block wx:elif="{{isFree}}">
+      <view class="grammar-trigger-left">
+        <text class="sparkle free-sparkle">✦</text>
+        <text class="trigger-label free-label">AI 解析语法</text>
+      </view>
+      <view class="free-badge">
+        <text class="free-badge-text">免费解析</text>
+      </view>
+    </block>
+
+    <!-- State: default — costs 1 credit -->
+    <block wx:else>
+      <view class="grammar-trigger-left">
+        <text class="sparkle">✦</text>
+        <text class="trigger-label amber">AI 解析语法</text>
+      </view>
+      <view class="credit-badge">
+        <text>★ −3 积分</text>
+      </view>
+    </block>
+  </view>
+
+  <!-- Grammar cards grid (Skyline grid-template-rows animation) -->
+  <view class="grammar-grid-wrapper {{grammarExpanded ? 'open' : 'closed'}}">
+    <view class="grammar-grid-inner">
+      <view class="grammar-grid">
+        <grammar-card
+          wx:for="{{lineData.grammarBreakdown || []}}"
+          wx:key="text"
+          unit="{{item}}"
+          isBookmarked="{{bookmarkedIds[index] !== ''}}"
+          sourceLine="{{lineData.originalText}}"
+          bindgrammarstar="onGrammarStar"
+          bindtexthoveron="onTextHoverOn"
+          bindtexthoveroff="onTextHoverOff"
+        />
+      </view>
+    </view>
+  </view>
+
+</view>

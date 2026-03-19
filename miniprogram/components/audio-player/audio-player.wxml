@@ -1,0 +1,27 @@
+<view class="audio-player">
+  <!-- Play/pause button -->
+  <view class="play-btn" bindtap="onPlayPauseTap">
+    <text class="play-icon">{{isPlaying ? '⏸' : '▶'}}</text>
+  </view>
+
+  <!-- Current time -->
+  <text class="time-text">{{currentTimeStr}}</text>
+
+  <!-- Native slider: fill + thumb are both native so they always align -->
+  <slider
+    class="seek-slider"
+    min="0"
+    max="{{duration || 1}}"
+    value="{{sliderValue}}"
+    step="0.1"
+    activeColor="#E8634A"
+    backgroundColor="#2e2e2e"
+    block-color="#f0f0f0"
+    block-size="14"
+    bindchanging="onSeeking"
+    bindchange="onSeekChange"
+  />
+
+  <!-- Duration -->
+  <text class="time-text duration">{{durationStr}}</text>
+</view>

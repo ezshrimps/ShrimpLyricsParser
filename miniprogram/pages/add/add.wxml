@@ -1,0 +1,170 @@
+<!-- Add Song Page -->
+<view class="page">
+
+  <!-- Tab bar -->
+  <view class="tab-bar">
+    <view
+      class="tab {{activeTab === 'search' ? 'active' : ''}}"
+      data-tab="search"
+      bindtap="switchTab"
+    >
+      <text class="tab-text">🔍 搜索歌曲</text>
+    </view>
+    <view
+      class="tab {{activeTab === 'paste' ? 'active' : ''}}"
+      data-tab="paste"
+      bindtap="switchTab"
+    >
+      <text class="tab-text">✏️ 粘贴歌词</text>
+    </view>
+  </view>
+
+  <!-- Parse progress (shown while parsing) -->
+  <view wx:if="{{isParsing}}" class="parse-progress">
+    <view class="progress-info">
+      <text class="progress-stage">{{progressStage}}</text>
+      <text class="progress-pct">{{progress}}%</text>
+    </view>
+    <view class="progress-track">
+      <view class="progress-fill" style="width: {{progress}}%" />
+    </view>
+  </view>
+
+  <!-- ── SEARCH TAB ── -->
+  <block wx:if="{{activeTab === 'search'}}">
+    <view class="search-section">
+      <view class="search-row">
+        <input
+          class="search-input"
+          value="{{searchQuery}}"
+          placeholder="搜索日语歌曲名、歌手…"
+          placeholder-style="color: #555"
+          bindinput="onSearchInput"
+          bindconfirm="onSearchKeyConfirm"
+          confirm-type="search"
+          focus="{{true}}"
+          disabled="{{isParsing}}"
+        />
+        <view
+          class="search-btn {{isSearching || !searchQuery || isParsing ? 'disabled' : ''}}"
+          bindtap="onSearchSubmit"
+        >
+          <text class="search-btn-text">{{isSearching ? '…' : '搜索'}}</text>
+        </view>
+      </view>
+
+      <!-- Hint + example queries -->
+      <view wx:if="{{!hasSearched && !isSearching}}" class="search-hint-block">
+        <text class="search-hint">来源：LRCLIB · 带「时间轴」标记的歌曲可自动同步播放</text>
+        <text class="search-examples-label">试试：</text>
+        <view class="search-examples-row">
+          <view
+            wx:for="{{searchExamples}}"
+            wx:key="query"
+            class="search-example-chip"
+            data-query="{{item.query}}"
+            bindtap="onSearchExampleTap"
+          >
+            <text class="search-example-text">♪ {{item.label}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Results -->
+    <scroll-view
+      wx:if="{{searchResults.length > 0}}"
+      class="results-scroll"
+      scroll-y
+      enhanced
+      show-scrollbar="{{false}}"
+    >
+      <view class="results-list">
+        <view
+          wx:for="{{searchResults}}"
+          wx:key="id"
+          class="track-item {{isParsing ? 'disabled' : ''}}"
+          data-track="{{item}}"
+          bindtap="onTrackSelect"
+        >
+          <view class="track-info">
+            <text class="track-name truncate">{{item.trackName}}</text>
+            <text class="track-meta truncate">{{item.artistName}} · {{item.albumName}}</text>
+          </view>
+          <view class="track-right">
+            <view wx:if="{{item.syncedLyrics}}" class="synced-tag">
+              <text class="synced-tag-text">时间轴</text>
+            </view>
+            <text wx:if="{{loadingTrackId === item.id}}" class="loading-spin">◌</text>
+            <text wx:else class="track-chevron">›</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- No results -->
+    <view wx:elif="{{hasSearched}}" class="no-results">
+      <text class="no-results-text">没有找到结果，试试其他关键词</text>
+    </view>
+  </block>
+
+  <!-- ── PASTE TAB ── -->
+  <block wx:elif="{{activeTab === 'paste'}}">
+    <scroll-view class="paste-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+
+      <!-- Textarea card -->
+      <view class="textarea-card">
+        <text class="textarea-label">输入歌词</text>
+        <textarea
+          class="lyrics-textarea"
+          value="{{lyricsText}}"
+          placeholder="粘贴日文歌词…&#10;&#10;支持多行，整首歌曲"
+          placeholder-style="color: #555; font-size: 30rpx"
+          bindinput="onLyricsInput"
+          auto-height
+          maxlength="-1"
+          show-confirm-bar="{{false}}"
+          disabled="{{isParsing}}"
+        />
+        <view class="char-row">
+          <text class="char-count {{charCount > maxChars * 0.9 ? 'warn' : ''}}">
+            {{charCount}} / {{maxChars}}
+          </text>
+        </view>
+      </view>
+
+      <!-- Example chips -->
+      <view class="examples-section">
+        <text class="examples-label">试试：</text>
+        <view class="examples-list">
+          <view
+            wx:for="{{examples}}"
+            wx:key="index"
+            class="example-chip"
+            data-example="{{item}}"
+            bindtap="onExampleTap"
+          >
+            <text class="example-chip-text">♪ {{item.split('\n')[0]}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- Bottom padding -->
+      <view style="height: 48rpx;" />
+    </scroll-view>
+
+    <!-- Fixed parse button -->
+    <view class="parse-bar">
+      <view
+        class="parse-btn {{isParsing || !lyricsText ? 'disabled' : ''}}"
+        bindtap="onParseTap"
+      >
+        <text class="parse-btn-text">{{isParsing ? '解析中…' : '解析歌词'}}</text>
+        <view class="cost-badge">
+          <text class="cost-badge-text">★ -1</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+</view>

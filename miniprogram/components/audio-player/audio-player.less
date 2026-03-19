@@ -1,0 +1,49 @@
+.audio-player {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 20rpx 24rpx;
+  background: @card-bg;
+  border: 1px solid @border;
+  border-radius: 24rpx;
+}
+
+.play-btn {
+  width: 64rpx;
+  height: 64rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(238, 193, 112, 0.12);
+  border: 1px solid rgba(238, 193, 112, 0.3);
+  border-radius: 12rpx;
+  transition: background @ease;
+
+  &:active {
+    background: rgba(238, 193, 112, 0.2);
+  }
+}
+
+.play-icon {
+  font-size: 22rpx;
+  color: @amber;
+}
+
+.time-text {
+  font-size: 22rpx;
+  font-family: "SF Mono", "Menlo", monospace;
+  flex-shrink: 0;
+  color: @t3;
+  min-width: 60rpx;
+
+  &.duration {
+    text-align: right;
+    color: @t5;
+  }
+}
+
+/* Native slider fills flex space — fill and thumb are always aligned */
+.seek-slider {
+  flex: 1;
+}

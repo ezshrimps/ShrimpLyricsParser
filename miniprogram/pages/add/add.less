@@ -1,0 +1,392 @@
+.page {
+  min-height: 100vh;
+  background: @bg;
+  display: flex;
+  flex-direction: column;
+}
+
+// ── Tabs ───────────────────────────────────────────────────
+
+.tab-bar {
+  display: flex;
+  background: @card-bg;
+  border-bottom: 1px solid @border;
+  flex-shrink: 0;
+}
+
+.tab {
+  flex: 1;
+  padding: 32rpx 24rpx;
+  text-align: center;
+  border-bottom: 4rpx solid transparent;
+  transition: border-color @ease;
+
+  &.active {
+    border-bottom-color: @coral;
+
+    .tab-text {
+      color: @t0;
+      font-weight: 600;
+    }
+  }
+}
+
+.tab-text {
+  font-size: 28rpx;
+  color: @t4;
+}
+
+// ── Parse progress ─────────────────────────────────────────
+
+.parse-progress {
+  padding: 24rpx 32rpx;
+  background: @card-bg;
+  border-bottom: 1px solid @border;
+  flex-shrink: 0;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.progress-stage {
+  font-size: 26rpx;
+  color: @t2;
+}
+
+.progress-pct {
+  font-size: 24rpx;
+  color: @coral-light;
+  font-family: monospace;
+}
+
+.progress-track {
+  height: 6rpx;
+  background: #1e1e1e;
+  border-radius: @r-full;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #772F1A, @coral, @coral-light, @amber);
+  border-radius: @r-full;
+  transition: width 0.15s ease;
+}
+
+// ── Search tab ─────────────────────────────────────────────
+
+.search-section {
+  padding: 32rpx;
+  flex-shrink: 0;
+}
+
+.search-row {
+  display: flex;
+  gap: 16rpx;
+  align-items: center;
+}
+
+.search-input {
+  flex: 1;
+  height: 88rpx;
+  background: @card-bg;
+  border: 1px solid @border;
+  border-radius: @r-xl;
+  padding: 0 28rpx;
+  font-size: 28rpx;
+  color: @t0;
+  box-sizing: border-box;
+}
+
+.search-btn {
+  flex-shrink: 0;
+  height: 88rpx;
+  padding: 0 44rpx;
+  background: @cyan;
+  border-radius: @r-xl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity @ease;
+
+  &.disabled {
+    opacity: 0.4;
+  }
+}
+
+.search-btn-text {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #0f0f0f;
+}
+
+.search-hint-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin-top: 20rpx;
+}
+
+.search-hint {
+  font-size: 24rpx;
+  color: @t5;
+  line-height: 1.6;
+}
+
+.search-examples-label {
+  font-size: 24rpx;
+  color: @t4;
+}
+
+.search-examples-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.search-example-chip {
+  padding: 12rpx 24rpx;
+  border-radius: @r-full;
+  background: rgba(238, 193, 112, 0.08);
+  border: 1px solid rgba(238, 193, 112, 0.2);
+  transition: background @ease;
+
+  &:active {
+    background: rgba(238, 193, 112, 0.18);
+  }
+}
+
+.search-example-text {
+  font-size: 24rpx;
+  color: @amber;
+}
+
+// Results
+.results-scroll {
+  flex: 1;
+}
+
+.results-list {
+  padding: 0 24rpx 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.track-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: @card-bg;
+  border: 1px solid @border;
+  border-radius: @r-xl;
+  padding: 28rpx 32rpx;
+  min-height: 112rpx;
+  transition: background @ease;
+
+  &:active {
+    background: @hover-bg;
+  }
+
+  &.disabled {
+    opacity: 0.5;
+  }
+}
+
+.track-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  padding-right: 20rpx;
+}
+
+.track-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: @t0;
+}
+
+.track-meta {
+  font-size: 24rpx;
+  color: @t4;
+}
+
+.track-right {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex-shrink: 0;
+}
+
+.synced-tag {
+  padding: 6rpx 16rpx;
+  border-radius: @r-full;
+  background: rgba(56, 188, 212, 0.12);
+  border: 1px solid rgba(56, 188, 212, 0.3);
+}
+
+.synced-tag-text {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: @cyan;
+}
+
+.loading-spin {
+  font-size: 32rpx;
+  color: @t4;
+}
+
+.track-chevron {
+  font-size: 48rpx;
+  color: @t5;
+  line-height: 1;
+}
+
+.no-results {
+  padding: 80rpx 48rpx;
+  text-align: center;
+}
+
+.no-results-text {
+  font-size: 28rpx;
+  color: @t4;
+}
+
+// ── Paste tab ──────────────────────────────────────────────
+
+.paste-scroll {
+  flex: 1;
+}
+
+.textarea-card {
+  margin: 32rpx 24rpx 0;
+  background: @card-bg;
+  border: 1px solid @border;
+  border-radius: @r-xl;
+  overflow: hidden;
+}
+
+.textarea-label {
+  display: block;
+  font-size: 22rpx;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: @cyan;
+  opacity: 0.7;
+  padding: 28rpx 32rpx 8rpx;
+}
+
+.lyrics-textarea {
+  width: 100%;
+  min-height: 320rpx;
+  background: @input-bg;
+  padding: 16rpx 32rpx 48rpx;
+  font-size: 30rpx;
+  line-height: 1.8;
+  color: @t0;
+  box-sizing: border-box;
+}
+
+.char-row {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8rpx 28rpx 20rpx;
+  background: @input-bg;
+}
+
+.char-count {
+  font-size: 22rpx;
+  font-family: monospace;
+  color: @t6;
+
+  &.warn { color: @coral; }
+}
+
+// Example chips
+.examples-section {
+  padding: 32rpx 32rpx 0;
+}
+
+.examples-label {
+  font-size: 24rpx;
+  color: @t5;
+}
+
+.examples-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+.example-chip {
+  padding: 12rpx 28rpx;
+  border-radius: @r-full;
+  background: #171717;
+  border: 1px solid @border;
+  transition: background @ease, border-color @ease;
+
+  &:active {
+    background: @press-bg;
+    border-color: @t5;
+  }
+}
+
+.example-chip-text {
+  font-size: 26rpx;
+  color: @t4;
+}
+
+// ── Parse bar (fixed bottom for paste tab) ─────────────────
+
+.parse-bar {
+  padding: 24rpx 32rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  background: @card-bg;
+  border-top: 1px solid @border;
+  flex-shrink: 0;
+}
+
+.parse-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20rpx;
+  padding: 36rpx;
+  border-radius: @r-xl;
+  background: linear-gradient(135deg, @coral 0%, @coral-dark 100%);
+  box-shadow: 0 8rpx 32rpx rgba(232, 99, 74, 0.35);
+  transition: opacity @ease, box-shadow @ease;
+
+  &.disabled {
+    opacity: 0.4;
+    box-shadow: none;
+  }
+
+  &:not(.disabled):active {
+    box-shadow: 0 4rpx 16rpx rgba(232, 99, 74, 0.25);
+  }
+}
+
+.parse-btn-text {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #fff;
+}
+
+.cost-badge {
+  padding: 6rpx 16rpx;
+  border-radius: @r-full;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.cost-badge-text {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.85);
+}

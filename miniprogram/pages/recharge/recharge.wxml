@@ -1,0 +1,80 @@
+<view class="page">
+  <scroll-view scroll-y enhanced show-scrollbar="{{false}}" class="scroll">
+
+    <!-- Header -->
+    <view class="header">
+      <text class="header-title">充值积分</text>
+      <text class="header-sub">积分永久有效，用于 AI 语法解析和歌词解析</text>
+    </view>
+
+    <!-- First recharge bonus -->
+    <view class="first-recharge-banner">
+      <text class="first-recharge-icon">🎁</text>
+      <view class="first-recharge-content">
+        <text class="first-recharge-title">首充专属福利</text>
+        <text class="first-recharge-desc">首次充值额外赠送 100 积分，联系客服时注明「首充」即可</text>
+      </view>
+      <text class="first-recharge-badge">+100</text>
+    </view>
+
+    <!-- Daily bonus reminder -->
+    <view class="daily-banner">
+      <text class="daily-icon">⭐</text>
+      <text class="daily-text">每日登录免费领 10 积分，坚持打卡最划算</text>
+    </view>
+
+    <!-- Tier cards -->
+    <view class="section-label">选择充值档位</view>
+    <view class="tiers">
+
+      <view
+        wx:for="{{tiers}}"
+        wx:key="id"
+        class="tier-card {{selectedTier === item.id ? 'selected' : ''}} {{item.tag ? 'has-tag' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onTierTap"
+      >
+        <view wx:if="{{item.tag}}" class="tier-tag {{item.tagType}}">
+          <text class="tier-tag-text">{{item.tag}}</text>
+        </view>
+        <view class="tier-main">
+          <text class="tier-credits">{{item.credits}}</text>
+          <text class="tier-credits-unit">积分</text>
+        </view>
+        <text class="tier-equiv">≈ {{item.equiv}}</text>
+        <view class="tier-price-row">
+          <text class="tier-price">¥{{item.price}}</text>
+          <text wx:if="{{item.bonus}}" class="tier-bonus">+{{item.bonus}}%积分</text>
+        </view>
+      </view>
+
+    </view>
+
+    <!-- Value breakdown -->
+    <view class="breakdown" wx:if="{{selectedTier}}">
+      <view class="breakdown-row" wx:for="{{breakdown || []}}" wx:key="label">
+        <text class="breakdown-label">{{item.label}}</text>
+        <text class="breakdown-val">{{item.val}}</text>
+      </view>
+    </view>
+
+    <!-- CTA -->
+    <view class="cta-wrap">
+      <view class="cta-btn {{!selectedTier ? 'disabled' : ''}}" bindtap="onRechargeTap">
+        <text class="cta-text">{{selectedTier ? '联系客服充值 ¥' + selectedPrice : '请先选择档位'}}</text>
+      </view>
+      <text class="cta-hint">将弹出客服微信，发送"充值+档位"即可完成充值</text>
+    </view>
+
+    <!-- FAQ -->
+    <view class="faq-section">
+      <text class="faq-title">常见问题</text>
+      <view class="faq-item" wx:for="{{faqs}}" wx:key="q">
+        <text class="faq-q">Q：{{item.q}}</text>
+        <text class="faq-a">{{item.a}}</text>
+      </view>
+    </view>
+
+    <view style="height: 80rpx;" />
+  </scroll-view>
+</view>

@@ -1,0 +1,243 @@
+/* ShrimpLyricsParser — Index Page */
+
+.page-root {
+  min-height: 100vh;
+  background: var(--bg);
+  position: relative;
+}
+
+/* Drawer overlay mask */
+.drawer-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* Sidebar drawer — slides from left */
+.sidebar-drawer {
+  transform: translateX(-520rpx);
+  transition: transform 300ms ease;
+
+  &.open {
+    transform: translateX(0);
+  }
+}
+
+/* Left-edge collapse trigger */
+.drawer-trigger {
+  position: fixed;
+  left: 0;
+  width: 40rpx;
+  height: 64rpx;
+  z-index: 38;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a1a1a;
+  border: 1px solid var(--border);
+  border-left: none;
+  border-radius: 0 12rpx 12rpx 0;
+  transition: background 150ms;
+
+  &:active {
+    background: #252525;
+  }
+}
+
+.drawer-trigger-icon {
+  font-size: 32rpx;
+  color: var(--text-darkest);
+}
+
+/* Main scrollable area */
+.main-content {
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+.main-inner {
+  padding: 80rpx 48rpx 120rpx;
+  max-width: 1200rpx;
+  margin: 0 auto;
+}
+
+/* Error bar */
+.error-bar {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 24rpx 32rpx;
+  margin-bottom: 48rpx;
+  border-radius: 24rpx;
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+}
+
+.error-icon {
+  font-size: 32rpx;
+  color: var(--error-text);
+  flex-shrink: 0;
+}
+
+.error-text {
+  font-size: 28rpx;
+  color: var(--error-text);
+}
+
+/* Page header (empty state) */
+.page-header {
+  text-align: center;
+  margin-bottom: 80rpx;
+}
+
+.page-title {
+  display: block;
+  font-size: 72rpx;
+  font-weight: 900;
+  background: linear-gradient(100deg, var(--coral) 0%, var(--coral-light) 45%, var(--cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 16rpx;
+}
+
+.page-subtitle {
+  display: block;
+  font-size: 20rpx;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-darkest);
+}
+
+/* Empty state */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 96rpx 32rpx;
+  gap: 40rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: var(--text-darkest);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.empty-cta {
+  padding: 28rpx 64rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, var(--coral) 0%, var(--coral-dark) 100%);
+  box-shadow: 0 6rpx 32rpx rgba(232, 99, 74, 0.3);
+  transition: box-shadow 150ms;
+
+  &:active {
+    box-shadow: 0 8rpx 44rpx rgba(232, 99, 74, 0.45);
+  }
+}
+
+.empty-cta-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Results header */
+.results-header {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  margin-bottom: 48rpx;
+}
+
+.divider-line {
+  flex: 1;
+  height: 2rpx;
+  background: var(--border);
+}
+
+.results-label {
+  font-size: 20rpx;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-darkest);
+  white-space: nowrap;
+}
+
+/* Audio toolbar */
+.audio-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  margin-bottom: 32rpx;
+}
+
+.model-picker-view {
+  padding: 16rpx 24rpx;
+  border-radius: 16rpx;
+  background: #171717;
+  border: 1px solid var(--border);
+}
+
+.model-picker-text {
+  font-size: 24rpx;
+  color: var(--text-dim);
+}
+
+.upload-btn {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 32rpx;
+  border-radius: 16rpx;
+  background: transparent;
+  border: 1px solid var(--border);
+  transition: border-color 150ms;
+
+  &:active {
+    border-color: #444;
+  }
+
+  &.has-audio .upload-text {
+    color: var(--amber);
+  }
+
+  &.aligning {
+    opacity: 0.6;
+  }
+}
+
+.upload-icon {
+  font-size: 26rpx;
+  color: var(--text-darker);
+}
+
+.upload-text {
+  font-size: 28rpx;
+  color: var(--text-darker);
+}
+
+.aligning-text {
+  font-size: 22rpx;
+  color: var(--text-dim);
+}
+
+.aligned-text {
+  font-size: 22rpx;
+  color: #585123;
+}
+
+/* Lyric list */
+.lyric-list {
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+  margin-top: 32rpx;
+}

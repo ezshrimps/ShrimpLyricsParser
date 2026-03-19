@@ -1,0 +1,125 @@
+<!-- Library: Song list -->
+<view class="page">
+
+  <!-- Welcome overlay (first launch) -->
+  <view wx:if="{{showWelcome}}" class="welcome-overlay">
+    <view class="welcome-card">
+      <text class="welcome-icon">♪</text>
+      <text class="welcome-title">虾学日语歌</text>
+      <text class="welcome-sub">ShrimpLyricsParser</text>
+      <view class="welcome-features">
+        <view class="feature-row">
+          <text class="feature-icon">📖</text>
+          <text class="feature-text">粘贴或搜索日文歌词，自动标注假名与罗马字</text>
+        </view>
+        <view class="feature-row">
+          <text class="feature-icon">✦</text>
+          <text class="feature-text">AI 逐句解析语法，收藏生词</text>
+        </view>
+        <view class="feature-row">
+          <text class="feature-icon">🎵</text>
+          <text class="feature-text">上传音频，逐句对位跟练</text>
+        </view>
+      </view>
+      <view class="welcome-btn {{loginLoading ? 'loading' : ''}}" bindtap="onWelcomeClose">
+        <text class="welcome-btn-text">{{loginLoading ? '登录中…' : '微信一键开始 →'}}</text>
+      </view>
+      <text class="privacy-note">继续即表示同意《服务协议》与《隐私政策》</text>
+    </view>
+  </view>
+
+  <!-- Page body -->
+  <scroll-view class="scroll-area" scroll-y enhanced show-scrollbar="{{false}}">
+
+    <!-- Credits bar -->
+    <view class="credits-bar" wx:if="{{credits >= 0}}">
+      <view class="credits-left">
+        <text class="credits-label">AI 积分</text>
+        <view class="credits-pill {{credits <= 3 ? 'low' : ''}}">
+          <text class="credits-num">⭐ {{credits}}{{creditLimit > 0 ? ' / ' + creditLimit : ''}}</text>
+        </view>
+      </view>
+      <view class="credits-right">
+        <view class="grammar-entry" bindtap="onFavoritesTap">
+          <text class="grammar-entry-text">★ 语法收藏</text>
+          <text class="grammar-count" wx:if="{{grammarCount > 0}}">{{grammarCount}}</text>
+          <text class="entry-chevron">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Section header -->
+    <view class="section-header">
+      <text class="section-title">我的歌曲</text>
+      <text class="song-count" wx:if="{{songs.length > 0}}">{{songs.length}} 首</text>
+    </view>
+
+    <!-- Empty state -->
+    <view wx:if="{{songs.length === 0}}" class="empty-state">
+      <text class="empty-emoji">🎵</text>
+      <text class="empty-title">还没有保存的歌曲</text>
+      <text class="empty-hint">点击右下角 ＋ 添加第一首</text>
+    </view>
+
+    <!-- Song cards -->
+    <view class="song-list">
+      <view
+        wx:for="{{songs}}"
+        wx:key="id"
+        class="song-card"
+        data-id="{{item.id}}"
+        bindtap="onSongTap"
+      >
+        <!-- Left: info -->
+        <view class="song-info">
+          <view class="song-title-row">
+            <text wx:if="{{item.pinned}}" class="pin-dot">●</text>
+            <text class="song-title truncate">{{item.title}}</text>
+          </view>
+          <text class="song-meta">
+            {{item.parsedResult && item.parsedResult.length > 0 ? item.parsedResult.length + ' 行' : '未解析'}}{{item.timestamps ? ' · 有时间轴' : ''}}
+          </text>
+        </view>
+
+        <!-- Right: actions -->
+        <view class="song-actions">
+          <view
+            class="action-btn {{item.pinned ? 'pinned' : ''}}"
+            catchtap="onPinTap"
+            data-id="{{item.id}}"
+          >
+            <text class="action-btn-icon">{{item.pinned ? '📌' : '📍'}}</text>
+            <text class="action-btn-label">{{item.pinned ? '已置顶' : '置顶'}}</text>
+          </view>
+          <view
+            class="action-btn cloud {{item.syncedAt ? 'synced' : ''}} {{uploadingId === item.id ? 'uploading' : ''}}"
+            catchtap="onUploadTap"
+            data-id="{{item.id}}"
+          >
+            <text class="action-btn-icon">{{uploadingId === item.id ? '…' : (item.syncedAt ? '☁️' : '☁')}}</text>
+            <text class="action-btn-label">{{uploadingId === item.id ? '上传中' : (item.syncedAt ? '已同步' : '上传')}}</text>
+          </view>
+          <view
+            class="action-btn danger"
+            catchtap="onDeleteTap"
+            data-id="{{item.id}}"
+            data-title="{{item.title}}"
+          >
+            <text class="action-btn-icon">🗑</text>
+            <text class="action-btn-label">删除</text>
+          </view>
+          <text class="song-chevron">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Bottom padding for FAB + tab bar + safe area -->
+    <view style="height: 260rpx;" />
+  </scroll-view>
+
+  <!-- FAB: Add song -->
+  <view class="fab" bindtap="onAddTap">
+    <text class="fab-icon">＋</text>
+  </view>
+
+</view>

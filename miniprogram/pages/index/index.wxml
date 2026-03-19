@@ -1,0 +1,182 @@
+<!-- ShrimpLyricsParser — Main Page -->
+<view class="page-root">
+
+  <!-- Fixed header -->
+  <app-header
+    credits="{{credits}}"
+    creditLimit="{{creditLimit}}"
+    isLoggedIn="{{isLoggedIn}}"
+    bindmenutoggle="onHeaderMenuToggle"
+    bindnewsong="onHeaderNewSong"
+    bindredeem="onHeaderRedeem"
+    bindlogin="onHeaderLogin"
+    bindheightchange="onHeaderHeightChange"
+  />
+
+  <!-- Drawer mask (tap to close) -->
+  <view
+    wx:if="{{sidebarOpen}}"
+    class="drawer-mask"
+    bindtap="closeSidebar"
+  />
+
+  <!-- Sidebar drawer -->
+  <sidebar
+    class="sidebar-drawer {{sidebarOpen ? 'open' : ''}}"
+    songs="{{savedSongs}}"
+    grammars="{{savedGrammars}}"
+    currentSongId="{{currentSongId}}"
+    activeTab="{{sidebarActiveTab}}"
+    topOffset="{{headerTotalHeight}}"
+    bindtabchange="onSidebarTabChange"
+    bindsongselect="onSongSelect"
+    bindpintoggle="onPinToggle"
+    bindsongrename="onSongRename"
+    bindsongdelete="onSongDelete"
+    bindnewsong="openInputModal"
+    bindgrammardelete="onGrammarDelete"
+    bindgrammarexport="onGrammarExport"
+  />
+
+  <!-- Left-edge drawer trigger (visible when sidebar closed) -->
+  <view
+    wx:if="{{!sidebarOpen}}"
+    class="drawer-trigger"
+    style="top: {{headerTotalHeight + 12}}px"
+    bindtap="openSidebar"
+  >
+    <text class="drawer-trigger-icon">›</text>
+  </view>
+
+  <!-- Main scrollable content -->
+  <scroll-view
+    class="main-content"
+    style="padding-top: {{headerTotalHeight}}px"
+    scroll-y
+    scroll-with-animation
+    scroll-into-view="{{activeScrollTarget}}"
+    enhanced
+    show-scrollbar="{{false}}"
+  >
+    <view class="main-inner">
+
+      <!-- Error bar -->
+      <view wx:if="{{error}}" class="error-bar">
+        <text class="error-icon">ℹ</text>
+        <text class="error-text">{{error}}</text>
+      </view>
+
+      <!-- Empty state -->
+      <block wx:if="{{!result || result.length === 0}}">
+        <view class="page-header">
+          <text class="page-title">虾学日语歌</text>
+          <text class="page-subtitle">JAPANESE LYRICS PARSER</text>
+        </view>
+        <view class="empty-state">
+          <text class="empty-text">从左侧选择已保存的歌曲，或点击「新建歌曲」开始</text>
+          <view class="empty-cta" bindtap="openInputModal">
+            <text class="empty-cta-text">＋ 新建歌曲</text>
+          </view>
+        </view>
+      </block>
+
+      <!-- Results area -->
+      <block wx:else>
+        <!-- Results header -->
+        <view class="results-header">
+          <view class="divider-line" />
+          <text class="results-label">解析结果 · {{result.length}} 行</text>
+          <view class="divider-line" />
+        </view>
+
+        <!-- Audio toolbar -->
+        <view class="audio-toolbar">
+          <!-- Model picker -->
+          <picker
+            class="model-picker"
+            range="{{['tiny · 最快', 'base · 快', 'small · 均衡', 'medium · 推荐', 'large-v2 · 最准']}}"
+            value="{{['tiny','base','small','medium','large-v2'].indexOf(alignModel)}}"
+            disabled="{{isAligning}}"
+            bindchange="onAlignModelChange"
+          >
+            <view class="model-picker-view">
+              <text class="model-picker-text">{{alignModel}} 模型</text>
+            </view>
+          </picker>
+
+          <!-- Upload audio button -->
+          <view
+            class="upload-btn {{isAligning ? 'aligning' : ''}} {{audioFilePath ? 'has-audio' : ''}}"
+            bindtap="onUploadAudio"
+          >
+            <text class="upload-icon">♪</text>
+            <text class="upload-text">
+              {{isAligning ? '对位中…' : (audioFilePath ? '重新上传音频' : '上传音频对位')}}
+            </text>
+          </view>
+
+          <!-- Aligning indicator -->
+          <text wx:if="{{isAligning}}" class="aligning-text">◌ 正在对位歌词…</text>
+
+          <!-- Aligned success -->
+          <text wx:elif="{{timestamps}}" class="aligned-text">✓ 已对位 {{timestamps.length}} 行</text>
+        </view>
+
+        <!-- Audio player -->
+        <audio-player
+          wx:if="{{audioFilePath}}"
+          currentTime="{{currentTime}}"
+          duration="{{duration}}"
+          isPlaying="{{isPlaying}}"
+          bindplaypause="onPlayerPlayPause"
+          bindseek="onPlayerSeek"
+        />
+
+        <!-- Lyric cards -->
+        <view class="lyric-list">
+          <lyric-line-card
+            wx:for="{{result}}"
+            wx:key="index"
+            id="lyric-card-{{index}}"
+            lineData="{{item}}"
+            lineIndex="{{index}}"
+            totalLines="{{result.length}}"
+            timestamp="{{timestamps && timestamps[index] ? timestamps[index] : null}}"
+            isActive="{{activeLineIndex === index}}"
+            isPlaying="{{isPlaying}}"
+            credits="{{credits}}"
+            hoveredGrammarText="{{hoveredGrammarText}}"
+            bindgrammarloaded="onGrammarLoaded"
+            bindgrammarstar="onGrammarStar"
+            bindplayline="onPlayLine"
+          />
+        </view>
+      </block>
+
+    </view>
+  </scroll-view>
+
+  <!-- Modals -->
+  <input-modal
+    wx:if="{{inputModalOpen}}"
+    isLoading="{{isLoading}}"
+    progress="{{progress}}"
+    credits="{{credits}}"
+    bindparsesearch="onParseSearch"
+    bindparsepaste="onParsePaste"
+    bindsavelyrics="onSaveLyrics"
+    bindclose="closeInputModal"
+  />
+
+  <welcome-modal
+    wx:if="{{showWelcome}}"
+    bindstart="onWelcomeStart"
+  />
+
+  <redeem-modal
+    wx:if="{{redeemOpen}}"
+    bindredeemed="onRedeemed"
+    bindclose="closeRedeemModal"
+  />
+
+</view>

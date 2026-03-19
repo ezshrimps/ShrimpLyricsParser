@@ -1,0 +1,40 @@
+<view
+  class="grammar-card {{isPressed ? 'pressed' : ''}}"
+  style="border-left-color: {{posColor}}"
+  bindtouchstart="touchstart"
+  bindtouchend="touchend"
+  bindtouchcancel="touchcancel"
+>
+  <!-- Star bookmark button -->
+  <view class="star-btn" catchtap="onStarTap">
+    <text class="star-icon {{isBookmarked ? 'starred' : ''}}">★</text>
+  </view>
+
+  <!-- Card content -->
+  <view class="card-content">
+    <!-- POS badge -->
+    <view
+      class="pos-badge"
+      style="color: {{posColor}}; background: {{posBg}}; border-color: {{posColor}}33"
+    >{{unit.partOfSpeech}}</view>
+
+    <!-- Word -->
+    <text class="word">{{unit.text}}</text>
+
+    <!-- Reading -->
+    <text class="reading">
+      <text class="hiragana">{{unit.hiragana}}</text>
+      <text class="dot"> · </text>
+      <text class="romaji">{{unit.romaji}}</text>
+    </text>
+
+    <!-- Base form -->
+    <text wx:if="{{unit.baseForm}}" class="base-form">原型 <text class="base-form-value">{{unit.baseForm}}</text></text>
+
+    <!-- Divider -->
+    <view class="divider" />
+
+    <!-- Explanation -->
+    <text class="explanation">{{unit.explanation}}</text>
+  </view>
+</view>

@@ -1,0 +1,65 @@
+<!-- Favorites Page -->
+<view class="page">
+
+  <!-- Empty state -->
+  <view wx:if="{{grammars.length === 0}}" class="empty-state">
+    <text class="empty-star">★</text>
+    <text class="empty-title">还没有收藏的语法</text>
+    <text class="empty-hint">在歌词解析页点击语法卡片上的 ★ 收藏</text>
+  </view>
+
+  <!-- Content -->
+  <block wx:else>
+    <!-- Sync bar -->
+    <view class="export-bar sync-bar {{syncing ? 'syncing' : ''}}" bindtap="onSyncTap">
+      <text class="export-icon">☁️</text>
+      <text class="export-text">{{syncing ? '同步中…' : '云端同步'}}</text>
+      <text class="export-chevron">›</text>
+    </view>
+
+    <!-- Export bar -->
+    <view class="export-bar" bindtap="onExportTap">
+      <text class="export-icon">📋</text>
+      <text class="export-text">复制为 CSV ({{grammars.length}} 条)</text>
+      <text class="export-chevron">›</text>
+    </view>
+
+    <!-- Grammar list -->
+    <scroll-view class="list-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+      <view class="grammar-list">
+        <view
+          wx:for="{{grammars}}"
+          wx:key="id"
+          class="grammar-item"
+          style="border-left-color: {{item.posColor}}"
+        >
+          <!-- Left: content -->
+          <view class="grammar-content">
+            <view class="pos-row">
+              <view class="pos-badge" style="color: {{item.posColor}}">
+                {{item.unit.partOfSpeech}}
+              </view>
+            </view>
+            <text class="grammar-word">{{item.unit.text}}</text>
+            <text class="grammar-reading">{{item.unit.hiragana}} · {{item.unit.romaji}}</text>
+            <view class="divider" />
+            <text class="grammar-explanation">{{item.unit.explanation}}</text>
+            <text class="grammar-source truncate">出处：{{item.sourceLine}}</text>
+          </view>
+
+          <!-- Delete button -->
+          <view
+            class="delete-btn"
+            data-id="{{item.id}}"
+            data-word="{{item.unit.text}}"
+            catchtap="onDeleteTap"
+          >
+            <text class="delete-icon">🗑</text>
+          </view>
+        </view>
+      </view>
+      <view style="height: 80rpx;" />
+    </scroll-view>
+  </block>
+
+</view>

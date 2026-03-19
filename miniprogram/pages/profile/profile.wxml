@@ -1,0 +1,168 @@
+<!-- Profile Page -->
+<view class="page">
+  <scroll-view class="scroll" scroll-y enhanced show-scrollbar="{{false}}">
+
+    <!-- ── User card ────────────────────────────────── -->
+    <view class="user-card">
+      <view class="avatar-outer">
+        <button class="avatar-wrap" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+          <image wx:if="{{avatarUrl}}" class="avatar" src="{{avatarUrl}}" mode="aspectFill" />
+          <view wx:else class="avatar-placeholder">
+            <text class="avatar-icon">◉</text>
+          </view>
+        </button>
+        <view class="avatar-edit-badge">
+          <text class="avatar-edit-icon">✎</text>
+        </view>
+      </view>
+      <view class="user-info">
+        <input
+          wx:if="{{openId}}"
+          class="nickname-input"
+          type="nickname"
+          placeholder="点击设置昵称"
+          placeholder-class="nickname-placeholder"
+          value="{{nickname}}"
+          bindinput="onNicknameInput"
+          bindblur="onNicknameBlur"
+          maxlength="20"
+        />
+        <text wx:else class="nickname-unlogged">未登录</text>
+        <text class="openid" wx:if="{{openId}}">⭐ {{credits}} 积分</text>
+      </view>
+    </view>
+
+    <!-- ── Credits ──────────────────────────────────── -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">积分</text>
+        <view class="info-btn" bindtap="onCreditInfoTap">
+          <text class="info-icon">ⓘ</text>
+        </view>
+      </view>
+      <view class="credits-card">
+        <view class="credits-main">
+          <view>
+            <text class="credits-big {{credits <= 9 ? 'low' : ''}}">{{credits >= 0 ? credits : '--'}}</text>
+            <text class="credits-unit">积分</text>
+          </view>
+          <view class="credits-recharge-btn" bindtap="onRechargeTap">
+            <text class="credits-recharge-text">充值</text>
+          </view>
+        </view>
+        <view wx:if="{{credits <= 9 && credits >= 0}}" class="credits-warn">
+          <text class="credits-warn-text">⚠ 积分不足，请充值后继续使用</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ── Stats ────────────────────────────────────── -->
+    <view class="section">
+      <text class="section-title">我的数据</text>
+      <view class="stats-row">
+        <view class="stat-item">
+          <text class="stat-num">{{songCount}}</text>
+          <text class="stat-label">首歌曲</text>
+        </view>
+        <view class="stat-divider" />
+        <view class="stat-item">
+          <text class="stat-num">{{grammarCount}}</text>
+          <text class="stat-label">条语法</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ── Tools ─────────────────────────────────────── -->
+    <view class="section">
+      <text class="section-title">工具</text>
+
+      <view class="menu-item" bindtap="onFavoritesTap">
+        <text class="menu-icon">★</text>
+        <text class="menu-text">语法收藏夹</text>
+        <view class="menu-right">
+          <text wx:if="{{grammarCount > 0}}" class="menu-badge">{{grammarCount}}</text>
+          <text class="menu-chevron">›</text>
+        </view>
+      </view>
+
+      <button class="menu-item" open-type="share" bindtap="onShareTap">
+        <text class="menu-icon">↗</text>
+        <text class="menu-text">分享给朋友</text>
+        <view class="menu-right">
+          <text class="menu-chevron">›</text>
+        </view>
+      </button>
+    </view>
+
+    <!-- ── Redeem ────────────────────────────────────── -->
+    <view class="section">
+      <text class="section-title">兑换激活码</text>
+      <view class="redeem-card">
+        <input
+          class="redeem-input"
+          placeholder="输入激活码，如 SHRIMP-XXXXXXXX"
+          placeholder-class="redeem-placeholder"
+          value="{{redeemCode}}"
+          bindinput="onRedeemInput"
+          maxlength="32"
+          confirm-type="done"
+          bindconfirm="onRedeemTap"
+        />
+        <view
+          class="redeem-btn {{isRedeeming || !redeemCode ? 'disabled' : ''}}"
+          bindtap="onRedeemTap"
+        >
+          <text class="redeem-btn-text">{{isRedeeming ? '兑换中…' : '立即兑换'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ── Clear cache ────────────────────────────────── -->
+    <view class="section">
+      <view class="menu-item" bindtap="onClearCacheTap">
+        <text class="menu-icon danger-icon">⊘</text>
+        <text class="menu-text">清除本地缓存</text>
+        <view class="menu-right">
+          <text class="menu-sub">歌曲 {{songCount}} · 语法 {{grammarCount}}</text>
+          <text class="menu-chevron">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ── Account ───────────────────────────────────── -->
+    <view class="section">
+      <text class="section-title">账号</text>
+
+      <view wx:if="{{openId}}" class="menu-item" bindtap="onLogoutTap">
+        <text class="menu-icon danger-icon">↩</text>
+        <text class="menu-text danger-text">退出登录</text>
+        <view class="menu-right">
+          <text class="menu-chevron">›</text>
+        </view>
+      </view>
+
+      <view wx:else class="menu-item" bindtap="onLoginTap">
+        <text class="menu-icon">◉</text>
+        <text class="menu-text">点击登录</text>
+        <view class="menu-right">
+          <text class="menu-chevron">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ── About ─────────────────────────────────────── -->
+    <view class="section">
+      <text class="section-title">关于</text>
+      <view class="menu-item no-tap">
+        <text class="menu-icon">♪</text>
+        <text class="menu-text">虾学日语歌 · ShrimpLyricsParser</text>
+      </view>
+      <view class="menu-item no-tap">
+        <text class="menu-icon">◎</text>
+        <text class="menu-text">版本 1.0.0</text>
+      </view>
+    </view>
+
+    <view style="height: 240rpx;" />
+  </scroll-view>
+</view>

@@ -1,0 +1,172 @@
+.page {
+  height: 100vh;
+  background: @bg;
+  display: flex;
+  flex-direction: column;
+}
+
+// ── Empty state ────────────────────────────────────────────
+
+.empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20rpx;
+  padding: 80rpx 48rpx;
+}
+
+.empty-star {
+  font-size: 80rpx;
+  color: @t0;
+  opacity: 0.08;
+}
+
+.empty-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: @t4;
+}
+
+.empty-hint {
+  font-size: 26rpx;
+  color: @t5;
+  text-align: center;
+  line-height: 1.6;
+}
+
+// ── Export bar ─────────────────────────────────────────────
+
+.sync-bar {
+  background: rgba(56, 188, 212, 0.06);
+  border-bottom-color: rgba(56, 188, 212, 0.15);
+
+  .export-icon, .export-text { color: @cyan; }
+
+  &.syncing { opacity: 0.5; }
+}
+
+.export-bar {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 28rpx 32rpx;
+  background: @card-bg;
+  border-bottom: 1px solid @border;
+  flex-shrink: 0;
+  transition: background @ease;
+
+  &:active {
+    background: @hover-bg;
+  }
+}
+
+.export-icon {
+  font-size: 32rpx;
+}
+
+.export-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: @cyan;
+  font-weight: 500;
+}
+
+.export-chevron {
+  font-size: 40rpx;
+  color: @t5;
+}
+
+// ── Grammar list ───────────────────────────────────────────
+
+.list-scroll {
+  flex: 1;
+  overflow: hidden;
+}
+
+.grammar-list {
+  padding: 24rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.grammar-item {
+  display: flex;
+  align-items: flex-start;
+  background: @grammar-bg;
+  border: 1px solid @border-3;
+  border-left: 6rpx solid @amber;
+  border-radius: @r-xl;
+  overflow: hidden;
+}
+
+.grammar-content {
+  flex: 1;
+  min-width: 0;
+  padding: 28rpx 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.pos-row {
+  display: flex;
+}
+
+.pos-badge {
+  font-size: 22rpx;
+  font-weight: 700;
+  padding: 4rpx 16rpx;
+  border-radius: @r-sm;
+  background: rgba(238, 193, 112, 0.12);
+}
+
+.grammar-word {
+  font-size: 44rpx;
+  font-weight: 900;
+  color: @t0;
+  line-height: 1.2;
+}
+
+.grammar-reading {
+  font-size: 24rpx;
+  color: @t4;
+}
+
+.divider {
+  height: 1px;
+  background: #222;
+  margin: 8rpx 0;
+}
+
+.grammar-explanation {
+  font-size: 26rpx;
+  color: @t2;
+  line-height: 1.6;
+}
+
+.grammar-source {
+  font-size: 22rpx;
+  color: @t5;
+}
+
+// Delete button
+.delete-btn {
+  width: 88rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin: auto 0;
+
+  &:active {
+    background: rgba(232, 93, 74, 0.1);
+  }
+}
+
+.delete-icon {
+  font-size: 36rpx;
+}

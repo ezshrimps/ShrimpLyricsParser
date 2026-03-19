@@ -1,0 +1,21 @@
+<view class="furigana-line">
+  <view
+    wx:for="{{processedSegments}}"
+    wx:key="index"
+    class="segment {{item.isHighlighted ? 'highlighted' : ''}}"
+  >
+    <!-- Furigana row: show hiragana or spacer to keep baseline aligned -->
+    <text
+      wx:if="{{item.hiragana}}"
+      class="furigana"
+      style="color: {{furiganaColor}}"
+    >{{item.hiragana}}</text>
+    <view wx:else class="furigana-spacer" />
+
+    <!-- Main character -->
+    <text
+      class="main-char"
+      style="font-size: {{mainFontSize}}; color: {{item.isHighlighted ? '#EEC170' : textColor}}"
+    >{{item.text}}</text>
+  </view>
+</view>

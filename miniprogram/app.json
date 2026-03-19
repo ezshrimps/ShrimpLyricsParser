@@ -1,0 +1,40 @@
+{
+  "pages": [
+    "pages/library/library",
+    "pages/profile/profile",
+    "pages/lyrics/lyrics",
+    "pages/add/add",
+    "pages/favorites/favorites",
+    "pages/recharge/recharge"
+  ],
+  "tabBar": {
+    "custom": true,
+    "color": "#555555",
+    "selectedColor": "#EEC170",
+    "backgroundColor": "#111111",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/library/library", "text": "歌曲" },
+      { "pagePath": "pages/profile/profile", "text": "我的" }
+    ]
+  },
+  "window": {
+    "navigationBarBackgroundColor": "#111111",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0f0f0f",
+    "backgroundTextStyle": "dark",
+    "navigationStyle": "default"
+  },
+  "style": "v2",
+  "rendererOptions": {
+    "skyline": {
+      "defaultDisplayBlock": true,
+      "disableABTest": true,
+      "sdkVersionBegin": "3.0.0",
+      "sdkVersionEnd": "15.255.255"
+    }
+  },
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

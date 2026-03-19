@@ -1,0 +1,302 @@
+.page {
+  min-height: 100vh;
+  background: @bg;
+}
+
+.scroll {
+  height: 100vh;
+}
+
+// ── Header ───────────────────────────────────────────────────
+
+.header {
+  padding: 40rpx 32rpx 24rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.header-title {
+  font-size: 44rpx;
+  font-weight: 800;
+  color: @t0;
+}
+
+.header-sub {
+  font-size: 24rpx;
+  color: @t4;
+  line-height: 1.5;
+}
+
+// ── First recharge banner ─────────────────────────────────────
+
+.first-recharge-banner {
+  margin: 0 32rpx 16rpx;
+  padding: 24rpx;
+  border-radius: @r-xl;
+  background: linear-gradient(135deg, rgba(232, 99, 74, 0.12), rgba(238, 193, 112, 0.1));
+  border: 1px solid rgba(232, 99, 74, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.first-recharge-icon {
+  font-size: 40rpx;
+  flex-shrink: 0;
+}
+
+.first-recharge-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.first-recharge-title {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: @coral;
+}
+
+.first-recharge-desc {
+  font-size: 22rpx;
+  color: @t4;
+  line-height: 1.5;
+}
+
+.first-recharge-badge {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: @coral;
+  flex-shrink: 0;
+}
+
+// ── Daily banner ─────────────────────────────────────────────
+
+.daily-banner {
+  margin: 0 32rpx 32rpx;
+  padding: 20rpx 24rpx;
+  border-radius: @r-xl;
+  background: rgba(238, 193, 112, 0.08);
+  border: 1px solid rgba(238, 193, 112, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.daily-icon {
+  font-size: 32rpx;
+}
+
+.daily-text {
+  font-size: 24rpx;
+  color: @amber;
+  flex: 1;
+  line-height: 1.5;
+}
+
+// ── Tiers ────────────────────────────────────────────────────
+
+.section-label {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: @t5;
+  letter-spacing: 0.1em;
+  padding: 0 32rpx 16rpx;
+}
+
+.tiers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+  padding: 0 32rpx;
+}
+
+.tier-card {
+  position: relative;
+  background: @card-bg;
+  border: 2px solid @border;
+  border-radius: @r-xl;
+  padding: 24rpx 20rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  transition: border-color @ease;
+
+  &.selected {
+    border-color: @amber;
+    background: rgba(238, 193, 112, 0.06);
+  }
+
+  &:active { opacity: 0.85; }
+}
+
+.tier-tag {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  padding: 4rpx 14rpx;
+  border-radius: 0 @r-xl 0 @r-md;
+
+  &.hot { background: @coral; }
+  &.rec { background: @amber; }
+  &.vip { background: linear-gradient(135deg, #b8860b, @amber); }
+}
+
+.tier-tag-text {
+  font-size: 18rpx;
+  font-weight: 700;
+  color: #fff;
+}
+
+.tier-main {
+  display: flex;
+  align-items: baseline;
+  gap: 4rpx;
+  margin-top: 8rpx;
+}
+
+.tier-credits {
+  font-size: 48rpx;
+  font-weight: 800;
+  color: @t0;
+  line-height: 1;
+}
+
+.tier-credits-unit {
+  font-size: 22rpx;
+  color: @t4;
+}
+
+.tier-equiv {
+  font-size: 22rpx;
+  color: @t5;
+}
+
+.tier-price-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-top: 4rpx;
+}
+
+.tier-price {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: @coral;
+}
+
+.tier-bonus {
+  font-size: 20rpx;
+  font-weight: 600;
+  color: @amber;
+  background: rgba(238, 193, 112, 0.12);
+  padding: 2rpx 10rpx;
+  border-radius: @r-full;
+}
+
+// ── Breakdown ────────────────────────────────────────────────
+
+.breakdown {
+  margin: 24rpx 32rpx 0;
+  background: @card-bg;
+  border: 1px solid @border;
+  border-radius: @r-xl;
+  padding: 24rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.breakdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.breakdown-label {
+  font-size: 24rpx;
+  color: @t4;
+}
+
+.breakdown-val {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: @t1;
+}
+
+// ── CTA ──────────────────────────────────────────────────────
+
+.cta-wrap {
+  padding: 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.cta-btn {
+  background: linear-gradient(135deg, @coral, @coral-dark);
+  border-radius: @r-xl;
+  padding: 36rpx;
+  text-align: center;
+  transition: opacity @ease;
+
+  &.disabled {
+    background: @border-2;
+    opacity: 0.6;
+  }
+
+  &:active:not(.disabled) { opacity: 0.85; }
+}
+
+.cta-text {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #fff;
+}
+
+.cta-hint {
+  font-size: 22rpx;
+  color: @t5;
+  text-align: center;
+  line-height: 1.6;
+}
+
+// ── FAQ ──────────────────────────────────────────────────────
+
+.faq-section {
+  padding: 0 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.faq-title {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: @t5;
+  letter-spacing: 0.1em;
+}
+
+.faq-item {
+  background: @card-bg;
+  border: 1px solid @border;
+  border-radius: @r-xl;
+  padding: 24rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.faq-q {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: @t1;
+}
+
+.faq-a {
+  font-size: 24rpx;
+  color: @t4;
+  line-height: 1.6;
+}

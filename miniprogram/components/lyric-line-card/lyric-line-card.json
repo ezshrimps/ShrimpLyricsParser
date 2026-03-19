@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "styleIsolation": "apply-shared",
+  "usingComponents": {
+    "furigana-line": "../furigana-line/furigana-line",
+    "grammar-card": "../grammar-card/grammar-card"
+  }
+}

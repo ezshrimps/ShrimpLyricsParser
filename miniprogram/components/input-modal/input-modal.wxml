@@ -1,0 +1,158 @@
+<view class="modal-mask" bindtap="onMaskTap">
+  <view class="modal-box" catchtap="noop">
+
+    <!-- Header -->
+    <view class="modal-header">
+      <view class="modal-title-row">
+        <text class="modal-icon">♪</text>
+        <text class="modal-title">新建歌曲</text>
+      </view>
+      <view class="close-btn" bindtap="onClose">
+        <text class="close-icon">×</text>
+      </view>
+    </view>
+
+    <!-- Tabs -->
+    <view class="tab-bar">
+      <view
+        class="tab {{activeTab === 'search' ? 'active' : ''}}"
+        data-tab="search"
+        bindtap="onTabSwitch"
+      >
+        <text class="tab-text">🔍 搜索歌曲</text>
+      </view>
+      <view
+        class="tab {{activeTab === 'paste' ? 'active' : ''}}"
+        data-tab="paste"
+        bindtap="onTabSwitch"
+      >
+        <text class="tab-text">✏️ 粘贴歌词</text>
+      </view>
+    </view>
+
+    <!-- ── SEARCH TAB ── -->
+    <block wx:if="{{activeTab === 'search'}}">
+      <view class="search-bar">
+        <input
+          class="search-input"
+          value="{{searchQuery}}"
+          placeholder="搜索日语歌曲名 / 歌手…"
+          placeholder-class="search-placeholder"
+          bindinput="onSearchInput"
+          bindconfirm="onSearchKeyConfirm"
+          focus="{{true}}"
+        />
+        <view
+          class="search-btn {{isSearching || !searchQuery ? 'disabled' : ''}}"
+          bindtap="onSearchSubmit"
+        >
+          <text class="search-btn-text">{{isSearching ? '…' : '搜索'}}</text>
+        </view>
+      </view>
+
+      <!-- Results -->
+      <scroll-view class="search-results" scroll-y wx:if="{{searchResults.length > 0}}">
+        <view
+          wx:for="{{searchResults}}"
+          wx:key="id"
+          class="track-item {{loadingTrackId >= 0 ? 'disabled' : ''}}"
+          data-track="{{item}}"
+          bindtap="onTrackSelect"
+        >
+          <view class="track-info">
+            <text class="track-name truncate">{{item.trackName}}</text>
+            <text class="track-meta truncate">{{item.artistName}} · {{item.albumName}}</text>
+          </view>
+          <view class="track-meta-right">
+            <view wx:if="{{item.syncedLyrics}}" class="synced-badge">
+              <text class="synced-badge-text">时间轴</text>
+            </view>
+            <text class="track-duration">{{item.duration > 0 ? item.duration : ''}}</text>
+            <text wx:if="{{loadingTrackId === item.id}}" class="track-loading">◌</text>
+            <text wx:else class="track-chevron">›</text>
+          </view>
+        </view>
+      </scroll-view>
+
+      <!-- No results -->
+      <view wx:elif="{{hasSearched}}" class="no-results">
+        <text class="no-results-text">没有找到结果，换个关键词试试</text>
+      </view>
+
+      <!-- Initial hint -->
+      <view wx:else class="search-hint">
+        <text class="search-hint-text">数据来源：LRCLIB · 带「时间轴」标记的曲目可跳过音频上传直接同步播放</text>
+      </view>
+    </block>
+
+    <!-- ── PASTE TAB ── -->
+    <block wx:elif="{{activeTab === 'paste'}}">
+      <view class="lyrics-card">
+        <text class="lyrics-label">输入歌词</text>
+        <view class="textarea-wrap">
+          <textarea
+            class="lyrics-input"
+            value="{{lyricsText}}"
+            placeholder="输入日语歌词……支持多行整首歌曲"
+            placeholder-class="lyrics-placeholder"
+            bindinput="onLyricsInput"
+            auto-height
+            maxlength="-1"
+          />
+          <text class="char-count {{charCount > MAX_LYRICS_CHARS * 0.9 ? 'warn' : ''}}">{{charCount}}/{{MAX_LYRICS_CHARS}}</text>
+        </view>
+
+        <!-- Examples -->
+        <view class="examples-row">
+          <text class="examples-label">试试：</text>
+          <view class="examples-list">
+            <view
+              wx:for="{{examples}}"
+              wx:key="index"
+              class="example-chip"
+              data-example="{{item}}"
+              bindtap="onExampleTap"
+            >
+              <text class="example-chip-text">♪ {{item.split('\n')[0]}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- Progress bar (shown while loading) -->
+      <view wx:if="{{isLoading}}" class="progress-wrap">
+        <view class="progress-label-row">
+          <text class="progress-stage">{{progressStage}}</text>
+          <text class="progress-percent">{{progress}}%</text>
+        </view>
+        <view class="progress-track">
+          <view
+            class="progress-fill"
+            style="width: {{progress}}%; transition: width {{progress >= 100 ? '0.3s ease' : '0.12s linear'}}"
+          />
+        </view>
+      </view>
+
+      <!-- Buttons -->
+      <view class="action-row">
+        <view
+          class="save-btn {{!lyricsText ? 'disabled' : ''}} {{savedFeedback ? 'saved' : ''}}"
+          bindtap="onSaveTap"
+        >
+          <text class="save-btn-text">{{savedFeedback ? '✓ 已保存' : '保存'}}</text>
+        </view>
+
+        <view
+          class="parse-btn {{isLoading || !lyricsText ? 'disabled' : ''}}"
+          bindtap="onParseTap"
+        >
+          <text class="parse-btn-text">{{isLoading ? '解析中……' : '解析歌词'}}</text>
+          <view class="parse-credit-badge">
+            <text class="parse-credit-text">★ −1</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+  </view>
+</view>

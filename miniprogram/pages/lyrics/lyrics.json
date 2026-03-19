@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "歌词解析",
+  "navigationBarBackgroundColor": "#111111",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#0f0f0f",
+  "usingComponents": {
+    "lyric-line-card": "../../components/lyric-line-card/lyric-line-card",
+    "audio-player": "../../components/audio-player/audio-player"
+  }
+}

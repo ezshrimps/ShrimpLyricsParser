@@ -1,0 +1,138 @@
+.header-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 20rpx;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  flex: 1;
+  overflow: hidden;
+}
+
+.menu-btn {
+  padding: 8rpx;
+  flex-shrink: 0;
+}
+
+.menu-icon {
+  font-size: 36rpx;
+  color: var(--text-muted);
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  flex-shrink: 0;
+}
+
+.logo-icon {
+  font-size: 36rpx;
+  color: var(--coral);
+}
+
+.logo-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.new-btn {
+  padding: 8rpx 24rpx;
+  border-radius: 16rpx;
+  border: 1px solid rgba(232, 99, 74, 0.4);
+  transition: background 150ms, border-color 150ms;
+
+  &:active {
+    background: rgba(232, 99, 74, 0.1);
+    border-color: rgba(232, 99, 74, 0.6);
+  }
+}
+
+.new-btn-text {
+  font-size: 24rpx;
+  color: var(--coral);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex-shrink: 0;
+}
+
+.credits-capsule {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  padding: 6rpx 20rpx;
+  border-radius: 99rpx;
+  background: rgba(238, 193, 112, 0.08);
+  border: 1px solid rgba(238, 193, 112, 0.2);
+
+  &.low {
+    background: rgba(232, 99, 74, 0.1);
+    border-color: rgba(232, 99, 74, 0.25);
+
+    .credits-text {
+      color: var(--coral);
+    }
+  }
+}
+
+.credits-star {
+  font-size: 20rpx;
+}
+
+.credits-text {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: var(--amber);
+}
+
+.redeem-btn {
+  padding: 8rpx 20rpx;
+  border-radius: 16rpx;
+  border: 1px solid var(--border);
+  transition: border-color 150ms;
+
+  &:active {
+    border-color: #444;
+  }
+}
+
+.redeem-text {
+  font-size: 24rpx;
+  color: var(--text-darker);
+}
+
+.login-btn {
+  padding: 8rpx 24rpx;
+  border-radius: 16rpx;
+  background: rgba(232, 99, 74, 0.1);
+  border: 1px solid rgba(232, 99, 74, 0.35);
+  transition: background 150ms;
+
+  &:active {
+    background: rgba(232, 99, 74, 0.18);
+  }
+}
+
+.login-text {
+  font-size: 24rpx;
+  color: var(--coral);
+}

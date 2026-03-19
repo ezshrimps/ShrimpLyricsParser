@@ -1,0 +1,382 @@
+.page {
+  min-height: 100vh;
+  background: @bg;
+  position: relative;
+  animation: pageFadeIn 120ms ease-out;
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.scroll-area {
+  height: 100vh;
+}
+
+// ── Credits bar ────────────────────────────────────────────
+
+.credits-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx;
+  background: @card-bg;
+  border-bottom: 1px solid @border;
+}
+
+.credits-left {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.credits-label {
+  font-size: 26rpx;
+  color: @t2;
+}
+
+.credits-pill {
+  padding: 8rpx 20rpx;
+  border-radius: @r-full;
+  background: rgba(238, 193, 112, 0.1);
+  border: 1px solid rgba(238, 193, 112, 0.25);
+
+  &.low {
+    background: rgba(232, 99, 74, 0.1);
+    border-color: rgba(232, 99, 74, 0.25);
+
+    .credits-num { color: @coral; }
+  }
+}
+
+.credits-num {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: @amber;
+}
+
+.credits-right {
+  display: flex;
+  align-items: center;
+}
+
+.grammar-entry {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 12rpx 20rpx;
+  border-radius: @r-md;
+  background: rgba(238, 193, 112, 0.06);
+}
+
+.grammar-entry-text {
+  font-size: 26rpx;
+  color: @amber;
+}
+
+.grammar-count {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: @amber;
+  background: rgba(238, 193, 112, 0.15);
+  padding: 2rpx 12rpx;
+  border-radius: @r-full;
+}
+
+.entry-chevron {
+  font-size: 36rpx;
+  color: @amber;
+  line-height: 1;
+}
+
+// ── Section header ─────────────────────────────────────────
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40rpx 32rpx 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: @t0;
+}
+
+.song-count {
+  font-size: 26rpx;
+  color: @t4;
+}
+
+// ── Empty state ────────────────────────────────────────────
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 48rpx;
+  gap: 20rpx;
+}
+
+.empty-emoji {
+  font-size: 80rpx;
+  opacity: 0.3;
+}
+
+.empty-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: @t4;
+}
+
+.empty-hint {
+  font-size: 26rpx;
+  color: @t5;
+  text-align: center;
+}
+
+// ── Song list ──────────────────────────────────────────────
+
+.song-list {
+  padding: 0 24rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.song-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: @card-bg;
+  border: 1px solid @border;
+  border-radius: @r-xl;
+  padding: 32rpx;
+  min-height: 120rpx;
+  transition: background @ease;
+
+  &:active {
+    background: @hover-bg;
+  }
+}
+
+.song-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+  padding-right: 24rpx;
+}
+
+.song-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.pin-dot {
+  font-size: 18rpx;
+  color: @pin-color;
+  flex-shrink: 0;
+}
+
+.song-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: @t0;
+}
+
+.song-meta {
+  font-size: 24rpx;
+  color: @t4;
+}
+
+.song-actions {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  flex-shrink: 0;
+}
+
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+  padding: 12rpx 16rpx;
+  border-radius: @r-md;
+  min-width: 72rpx;
+
+  &:active {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  &.pinned .action-btn-label {
+    color: @amber;
+  }
+
+  &.danger:active {
+    background: rgba(232, 93, 74, 0.12);
+  }
+
+  &.danger .action-btn-label {
+    color: @coral;
+  }
+
+  &.cloud .action-btn-label {
+    color: @t5;
+  }
+
+  &.cloud.synced .action-btn-label {
+    color: @cyan;
+  }
+
+  &.cloud.uploading {
+    opacity: 0.5;
+  }
+}
+
+.action-btn-icon {
+  font-size: 32rpx;
+}
+
+.action-btn-label {
+  font-size: 18rpx;
+  color: @t4;
+}
+
+.song-chevron {
+  font-size: 48rpx;
+  color: @t5;
+  line-height: 1;
+  margin-left: 4rpx;
+}
+
+// ── FAB ────────────────────────────────────────────────────
+
+.fab {
+  position: fixed;
+  bottom: calc(112rpx + env(safe-area-inset-bottom) + 32rpx);
+  right: 48rpx;
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: @r-full;
+  background: linear-gradient(135deg, @coral 0%, @coral-dark 100%);
+  box-shadow: 0 8rpx 32rpx rgba(232, 99, 74, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: box-shadow @ease;
+
+  &:active {
+    box-shadow: 0 4rpx 16rpx rgba(232, 99, 74, 0.3);
+  }
+}
+
+.fab-icon {
+  font-size: 60rpx;
+  color: #fff;
+  line-height: 1;
+  font-weight: 300;
+}
+
+// ── Welcome overlay ────────────────────────────────────────
+
+.welcome-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx;
+  z-index: 100;
+}
+
+.welcome-card {
+  background: @card-bg;
+  border: 1px solid @border;
+  border-radius: @r-xl;
+  padding: 64rpx 48rpx;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.welcome-icon {
+  font-size: 56rpx;
+  color: @coral;
+}
+
+.welcome-title {
+  font-size: 52rpx;
+  font-weight: 900;
+  color: @t0;
+  text-align: center;
+}
+
+.welcome-sub {
+  font-size: 24rpx;
+  letter-spacing: 0.15em;
+  color: @t5;
+  text-align: center;
+  margin-top: -12rpx;
+}
+
+.welcome-features {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  margin: 16rpx 0;
+}
+
+.feature-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 20rpx;
+}
+
+.feature-icon {
+  font-size: 32rpx;
+  flex-shrink: 0;
+}
+
+.feature-text {
+  font-size: 28rpx;
+  color: @t2;
+  line-height: 1.6;
+}
+
+.welcome-btn {
+  width: 100%;
+  padding: 36rpx;
+  border-radius: @r-xl;
+  background: linear-gradient(135deg, @coral 0%, @coral-dark 100%);
+  text-align: center;
+  margin-top: 12rpx;
+
+  &:active {
+    opacity: 0.9;
+  }
+}
+
+.welcome-btn-text {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #fff;
+}
+
+.privacy-note {
+  font-size: 22rpx;
+  color: @t5;
+  text-align: center;
+  line-height: 1.5;
+}

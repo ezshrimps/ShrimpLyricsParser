@@ -1,0 +1,150 @@
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32rpx;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 600rpx;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 32rpx;
+  padding: 64rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.modal-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.modal-subtitle {
+  font-size: 24rpx;
+  color: var(--text-darker);
+}
+
+.close-btn {
+  padding: 8rpx;
+}
+
+.close-icon {
+  font-size: 40rpx;
+  color: var(--text-darker);
+}
+
+.code-input {
+  width: 100%;
+  padding: 24rpx 32rpx;
+  border-radius: 24rpx;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  font-family: monospace;
+  font-size: 28rpx;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+  box-sizing: border-box;
+
+  &.error {
+    border-color: rgba(232, 99, 74, 0.5);
+  }
+}
+
+.code-placeholder {
+  color: var(--text-dim);
+}
+
+.error-text {
+  font-size: 24rpx;
+  color: #e85d4a;
+}
+
+.redeem-btn {
+  width: 100%;
+  padding: 32rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, var(--coral) 0%, var(--coral-dark) 100%);
+  box-shadow: 0 6rpx 32rpx rgba(232, 99, 74, 0.3);
+  text-align: center;
+  transition: opacity 150ms, box-shadow 150ms;
+
+  &.disabled {
+    opacity: 0.4;
+  }
+
+  &:not(.disabled):active {
+    box-shadow: 0 8rpx 44rpx rgba(232, 99, 74, 0.45);
+  }
+}
+
+.redeem-btn-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Success state */
+.success-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+  padding: 32rpx 0;
+}
+
+.success-emoji {
+  font-size: 96rpx;
+}
+
+.success-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.success-credits {
+  color: var(--amber);
+}
+
+.success-balance {
+  font-size: 28rpx;
+  color: var(--text-dim);
+}
+
+.confirm-btn {
+  width: 100%;
+  padding: 32rpx;
+  border-radius: 24rpx;
+  background: var(--border);
+  text-align: center;
+
+  &:active {
+    background: #444;
+  }
+}
+
+.confirm-btn-text {
+  font-size: 32rpx;
+  color: var(--text-primary);
+}

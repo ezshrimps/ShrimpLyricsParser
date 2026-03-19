@@ -1,0 +1,84 @@
+<!-- Lyrics Page -->
+<view class="page">
+
+  <!-- Top toolbar: audio actions -->
+  <view class="toolbar">
+    <view class="toolbar-left">
+      <view class="credits-badge {{credits <= 3 ? 'low' : ''}}">
+        <text class="credits-badge-text">⭐ {{credits >= 0 ? credits : '--'}}</text>
+      </view>
+      <text wx:if="{{isAligning}}" class="aligning-text">  ◌ 对位中…</text>
+      <text wx:elif="{{timestamps}}" class="aligned-text">  ✓ 已对位</text>
+    </view>
+    <view class="toolbar-right">
+      <picker
+        wx:if="{{!timestamps}}"
+        range="{{['tiny·最快','base·快','small·均衡','medium·推荐','large-v2·最准']}}"
+        bindchange="onModelChange"
+        class="model-picker"
+      >
+        <view class="model-btn">
+          <text class="model-btn-text">{{alignModel}}</text>
+        </view>
+      </picker>
+      <view
+        class="upload-btn {{isAligning ? 'disabled' : ''}} {{audioFilePath ? 'has-audio' : ''}}"
+        bindtap="onUploadAudio"
+      >
+        <text class="upload-icon">♪</text>
+        <text class="upload-text">{{isAligning ? '对位中' : (audioFilePath ? '重换' : '音频')}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Audio player (when audio loaded) -->
+  <view wx:if="{{audioFilePath}}" class="player-wrap">
+    <audio-player
+      currentTime="{{currentTime}}"
+      duration="{{duration}}"
+      isPlaying="{{isPlaying}}"
+      bindplaypause="onPlayerPlayPause"
+      bindseek="onPlayerSeek"
+    />
+  </view>
+
+  <!-- Results header -->
+  <view class="results-header">
+    <view class="header-line" />
+    <text class="header-label">{{result ? result.length + ' 行歌词' : ''}}</text>
+    <view class="header-line" />
+  </view>
+
+  <!-- Lyric cards -->
+  <scroll-view
+    class="lyrics-scroll"
+    scroll-y
+    enhanced
+    show-scrollbar="{{false}}"
+    scroll-into-view="{{activeScrollTarget}}"
+    scroll-with-animation
+  >
+    <view class="lyrics-list">
+      <lyric-line-card
+        wx:for="{{result}}"
+        wx:key="index"
+        id="lc-{{index}}"
+        lineData="{{item}}"
+        lineIndex="{{index}}"
+        totalLines="{{result.length}}"
+        timestamp="{{timestamps && timestamps[index] ? timestamps[index] : null}}"
+        isActive="{{activeLineIndex === index}}"
+        isPlaying="{{isPlaying}}"
+        credits="{{credits}}"
+        hoveredGrammarText="{{hoveredGrammarText}}"
+        bindgrammarloaded="onGrammarLoaded"
+        bindgrammarstar="onGrammarStar"
+        bindplayline="onPlayLine"
+        bindtexthoveron="onTextHoverOn"
+        bindtexthoveroff="onTextHoverOff"
+      />
+    </view>
+    <view style="height: 80rpx;" />
+  </scroll-view>
+
+</view>

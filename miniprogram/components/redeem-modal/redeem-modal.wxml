@@ -1,0 +1,52 @@
+<view class="modal-mask" bindtap="onMaskTap">
+  <view class="modal-box" catchtap="noop">
+
+    <!-- Header -->
+    <view class="modal-header">
+      <view class="modal-header-left">
+        <text class="modal-title">兑换激活码</text>
+        <text class="modal-subtitle">输入格式：XUE-XXXXX-XXXXX</text>
+      </view>
+      <view class="close-btn" bindtap="onClose">
+        <text class="close-icon">×</text>
+      </view>
+    </view>
+
+    <!-- Success state -->
+    <block wx:if="{{success}}">
+      <view class="success-content">
+        <text class="success-emoji">🎉</text>
+        <text class="success-title">
+          成功兑换 <text class="success-credits">{{creditsRedeemed}}</text> 积分
+        </text>
+        <text class="success-balance">当前余额：{{newBalance}} 积分</text>
+      </view>
+      <view class="confirm-btn" bindtap="onConfirm">
+        <text class="confirm-btn-text">确定</text>
+      </view>
+    </block>
+
+    <!-- Form state -->
+    <block wx:else>
+      <input
+        class="code-input {{error ? 'error' : ''}}"
+        value="{{code}}"
+        placeholder="XUE-XXXXX-XXXXX"
+        placeholder-class="code-placeholder"
+        bindinput="onCodeInput"
+        maxlength="17"
+        focus="{{true}}"
+      />
+
+      <text wx:if="{{error}}" class="error-text">{{error}}</text>
+
+      <view
+        class="redeem-btn {{isLoading || !code ? 'disabled' : ''}}"
+        bindtap="onRedeemTap"
+      >
+        <text class="redeem-btn-text">{{isLoading ? '兑换中…' : '立即兑换'}}</text>
+      </view>
+    </block>
+
+  </view>
+</view>

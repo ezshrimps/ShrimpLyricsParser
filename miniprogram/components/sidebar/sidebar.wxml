@@ -1,0 +1,157 @@
+<view class="sidebar" style="top: {{topOffset}}px;">
+
+  <!-- Sidebar header -->
+  <view class="sidebar-header">
+    <text class="sidebar-title">收藏</text>
+  </view>
+
+  <!-- Tab bar -->
+  <view class="tab-bar">
+    <view
+      class="tab {{activeTab === 'songs' ? 'active' : ''}}"
+      data-tab="songs"
+      bindtap="switchTab"
+    >
+      <text class="tab-text">歌曲列表</text>
+      <view wx:if="{{activeTab === 'songs'}}" class="tab-underline" />
+    </view>
+    <view
+      class="tab {{activeTab === 'grammar' ? 'active' : ''}}"
+      data-tab="grammar"
+      bindtap="switchTab"
+    >
+      <text class="tab-text">语法列表</text>
+      <view wx:if="{{activeTab === 'grammar'}}" class="tab-underline" />
+    </view>
+  </view>
+
+  <!-- ── SONGS TAB ── -->
+  <scroll-view wx:if="{{activeTab === 'songs'}}" class="tab-content" scroll-y>
+
+    <!-- New song button -->
+    <view class="new-song-btn" bindtap="onNewSong">
+      <text class="new-song-icon">＋</text>
+      <text class="new-song-text">新建歌曲</text>
+    </view>
+
+    <!-- Empty state -->
+    <view wx:if="{{sortedSongs.length === 0}}" class="empty-state">
+      <text class="empty-text">暂无保存的歌词</text>
+    </view>
+
+    <!-- Pinned section -->
+    <block wx:if="{{hasPinned}}">
+      <text class="section-label">置顶</text>
+      <view
+        wx:for="{{pinnedSongs}}"
+        wx:key="id"
+        class="song-item pinned {{item.id === currentSongId ? 'active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onSongTap"
+      >
+        <view class="song-item-left">
+          <text wx:if="{{item.id === currentSongId}}" class="play-indicator">▶</text>
+          <text wx:elif="{{item.pinned}}" class="pin-indicator">📌</text>
+          <block wx:if="{{renamingId === item.id}}">
+            <input
+              class="rename-input"
+              value="{{renameValue}}"
+              focus="{{true}}"
+              bindinput="onRenameInput"
+              bindblur="onRenameBlur"
+              bindconfirm="onRenameConfirm"
+              catchtap="noop"
+            />
+          </block>
+          <text wx:else class="song-title pinned-title truncate">{{item.title}}</text>
+        </view>
+        <view class="song-actions">
+          <view class="action-btn" data-id="{{item.id}}" catchtap="onPinTap">
+            <text class="action-icon pin {{item.pinned ? 'pinned' : ''}}">📌</text>
+          </view>
+          <view class="action-btn" data-id="{{item.id}}" data-title="{{item.title}}" catchtap="onEditTap">
+            <text class="action-icon">✏️</text>
+          </view>
+          <view class="action-btn delete" data-id="{{item.id}}" catchtap="onDeleteTap">
+            <text class="action-icon del">🗑</text>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{hasRegular}}" class="section-divider" />
+    </block>
+
+    <!-- Regular songs -->
+    <view
+      wx:for="{{regularSongs}}"
+      wx:key="id"
+      class="song-item {{item.id === currentSongId ? 'active' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="onSongTap"
+    >
+      <view class="song-item-left">
+        <text wx:if="{{item.id === currentSongId}}" class="play-indicator">▶</text>
+        <view wx:else class="play-indicator-placeholder" />
+        <block wx:if="{{renamingId === item.id}}">
+          <input
+            class="rename-input"
+            value="{{renameValue}}"
+            focus="{{true}}"
+            bindinput="onRenameInput"
+            bindblur="onRenameBlur"
+            bindconfirm="onRenameConfirm"
+            catchtap="noop"
+          />
+        </block>
+        <text wx:else class="song-title truncate {{item.id === currentSongId ? 'active-title' : ''}}">{{item.title}}</text>
+      </view>
+      <view class="song-actions">
+        <view class="action-btn" data-id="{{item.id}}" catchtap="onPinTap">
+          <text class="action-icon">📌</text>
+        </view>
+        <view class="action-btn" data-id="{{item.id}}" data-title="{{item.title}}" catchtap="onEditTap">
+          <text class="action-icon">✏️</text>
+        </view>
+        <view class="action-btn delete" data-id="{{item.id}}" catchtap="onDeleteTap">
+          <text class="action-icon del">🗑</text>
+        </view>
+      </view>
+    </view>
+
+  </scroll-view>
+
+  <!-- ── GRAMMAR TAB ── -->
+  <scroll-view wx:elif="{{activeTab === 'grammar'}}" class="tab-content" scroll-y>
+
+    <!-- Empty state -->
+    <view wx:if="{{grammars.length === 0}}" class="grammar-empty">
+      <text class="grammar-empty-star">★</text>
+      <text class="empty-text">点击语法卡片上的星标收藏</text>
+    </view>
+
+    <block wx:else>
+      <!-- Export button -->
+      <view class="export-btn" bindtap="onExportGrammar">
+        <text class="export-text">导出 CSV ({{grammars.length}} 条)</text>
+      </view>
+
+      <!-- Grammar items -->
+      <view
+        wx:for="{{grammars}}"
+        wx:key="id"
+        class="grammar-item"
+      >
+        <view class="grammar-item-content">
+          <text class="grammar-word">{{item.unit.text}}</text>
+          <text class="grammar-reading">{{item.unit.hiragana}} · {{item.unit.romaji}}</text>
+          <text class="grammar-source truncate">{{item.sourceLine}}</text>
+        </view>
+        <view class="action-btn delete" data-id="{{item.id}}" catchtap="onDeleteGrammar">
+          <text class="action-icon del">🗑</text>
+        </view>
+      </view>
+    </block>
+
+  </scroll-view>
+
+</view>

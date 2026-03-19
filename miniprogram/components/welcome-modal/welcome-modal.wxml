@@ -1,0 +1,44 @@
+<view class="modal-mask" bindtap="onMaskTap">
+  <view class="modal-box" catchtap="noop">
+
+    <!-- Logo icon -->
+    <text class="modal-icon">♪</text>
+
+    <!-- Title -->
+    <text class="modal-title">虾学日语歌</text>
+
+    <!-- Subtitle -->
+    <text class="modal-subtitle">ShrimpLyricsParser</text>
+
+    <!-- Feature list -->
+    <view class="feature-list">
+      <view class="feature-item">
+        <text class="feature-icon">📖</text>
+        <text class="feature-text">粘贴或搜索日文原版歌词，自动标注假名与罗马字</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">✦</text>
+        <text class="feature-text">按需解析语法，点击展开深度学习（每日20次免费）</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">🎵</text>
+        <text class="feature-text">上传音频，实现逐句跟练</text>
+      </view>
+    </view>
+
+    <!-- Divider -->
+    <view class="modal-divider" />
+
+    <!-- Hint -->
+    <text class="modal-hint">建议在网上搜索歌曲名 + 歌词，找到日文原版歌词后粘贴进来</text>
+
+    <!-- Start button -->
+    <view class="start-btn" bindtap="onStartTap">
+      <text class="start-btn-text">开始使用 →</text>
+    </view>
+
+    <!-- Bottom note -->
+    <text class="modal-note">已有保存的歌曲？直接从左侧列表选择</text>
+
+  </view>
+</view>
