@@ -28,31 +28,6 @@
           maxlength="20"
         />
         <text wx:else class="nickname-unlogged">未登录</text>
-        <text class="openid" wx:if="{{openId}}">⭐ {{credits}} 积分</text>
-      </view>
-    </view>
-
-    <!-- ── Credits ──────────────────────────────────── -->
-    <view class="section">
-      <view class="section-header">
-        <text class="section-title">积分</text>
-        <view class="info-btn" bindtap="onCreditInfoTap">
-          <text class="info-icon">ⓘ</text>
-        </view>
-      </view>
-      <view class="credits-card">
-        <view class="credits-main">
-          <view>
-            <text class="credits-big {{credits <= 9 ? 'low' : ''}}">{{credits >= 0 ? credits : '--'}}</text>
-            <text class="credits-unit">积分</text>
-          </view>
-          <view class="credits-recharge-btn" bindtap="onRechargeTap">
-            <text class="credits-recharge-text">充值</text>
-          </view>
-        </view>
-        <view wx:if="{{credits <= 9 && credits >= 0}}" class="credits-warn">
-          <text class="credits-warn-text">⚠ 积分不足，请充值后继续使用</text>
-        </view>
       </view>
     </view>
 
@@ -92,29 +67,6 @@
           <text class="menu-chevron">›</text>
         </view>
       </button>
-    </view>
-
-    <!-- ── Redeem ────────────────────────────────────── -->
-    <view class="section">
-      <text class="section-title">兑换激活码</text>
-      <view class="redeem-card">
-        <input
-          class="redeem-input"
-          placeholder="输入激活码，如 SHRIMP-XXXXXXXX"
-          placeholder-class="redeem-placeholder"
-          value="{{redeemCode}}"
-          bindinput="onRedeemInput"
-          maxlength="32"
-          confirm-type="done"
-          bindconfirm="onRedeemTap"
-        />
-        <view
-          class="redeem-btn {{isRedeeming || !redeemCode ? 'disabled' : ''}}"
-          bindtap="onRedeemTap"
-        >
-          <text class="redeem-btn-text">{{isRedeeming ? '兑换中…' : '立即兑换'}}</text>
-        </view>
-      </view>
     </view>
 
     <!-- ── Clear cache ────────────────────────────────── -->

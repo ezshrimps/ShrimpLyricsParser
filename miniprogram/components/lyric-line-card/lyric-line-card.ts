@@ -1,7 +1,6 @@
 import { formatTime } from '../../utils/lrc-parser'
 import { request } from '../../utils/request'
 import { isGrammarBookmarked } from '../../utils/storage'
-import { FREE_LINE_RATIO } from '../../constants/config'
 import type { ParsedResult, GrammarUnit, LineTimestamp } from '../../types/domain'
 
 interface GrammarResponse {
@@ -23,7 +22,6 @@ Component({
     },
     isActive: { type: Boolean, value: false },
     isPlaying: { type: Boolean, value: false },
-    credits: { type: Number, value: 0 },
     hoveredGrammarText: { type: String, value: '' },
   },
 
@@ -32,8 +30,6 @@ Component({
     grammarLoading: false,
     grammarError: '',
     grammarRetryFree: false,
-    isFree: false,
-    noCredits: false,
     timeStr: '',
     lineNumber: '01',
     bookmarkedIds: [] as string[],
@@ -41,12 +37,6 @@ Component({
   },
 
   observers: {
-    'lineIndex, totalLines, credits'(lineIndex: number, totalLines: number, credits: number) {
-      const isFree = lineIndex < Math.ceil(totalLines * FREE_LINE_RATIO)
-      const noCredits = credits <= 0 && !isFree
-      this.setData({ isFree, noCredits })
-    },
-
     lineIndex(lineIndex: number) {
       const n = lineIndex + 1
       this.setData({ lineNumber: String(n).padStart(2, '0') })
@@ -71,8 +61,7 @@ Component({
 
   methods: {
     onGrammarButtonTap() {
-      const { lineData, grammarLoading, noCredits } = this.data
-      if (noCredits) return
+      const { lineData, grammarLoading } = this.data
       if (grammarLoading) return
 
       if (lineData.grammarBreakdown && lineData.grammarBreakdown.length > 0) {
@@ -102,25 +91,11 @@ Component({
             lineIndex,
             units: res.data.units,
             translation: res.data.translation,
-            creditsRemaining: res.creditsRemaining,
           })
         })
         .catch((err: { statusCode?: number; data?: { retryFree?: boolean } }) => {
           this.setData({ grammarLoading: false })
-          if (err.statusCode === 429) {
-            this.setData({ grammarError: 'credits_empty', noCredits: true })
-            wx.showModal({
-              title: '积分不足',
-              content: '解析语法需要 3 积分，当前余额不足。充值后即可继续使用。',
-              confirmText: '去充值',
-              cancelText: '取消',
-              success: (res) => {
-                if (res.confirm) {
-                  wx.navigateTo({ url: '/pages/recharge/recharge' })
-                }
-              },
-            })
-          } else if (err && err.data && err.data.retryFree) {
+          if (err && err.data && err.data.retryFree) {
             this.setData({ grammarError: 'retry_free', grammarRetryFree: true })
           } else {
             this.setData({ grammarError: 'general' })

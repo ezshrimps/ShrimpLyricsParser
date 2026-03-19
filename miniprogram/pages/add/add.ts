@@ -138,7 +138,6 @@ Page({
       this.stopProgress()
 
       const result = res.data
-      if (res.creditsRemaining >= 0) app.globalData.credits = res.creditsRemaining
 
       // Auto-save
       const songTitle = title || (lines[0] || '未命名').slice(0, 30)

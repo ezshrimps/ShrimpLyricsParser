@@ -31,23 +31,6 @@
   <!-- Page body -->
   <scroll-view class="scroll-area" scroll-y enhanced show-scrollbar="{{false}}">
 
-    <!-- Credits bar -->
-    <view class="credits-bar" wx:if="{{credits >= 0}}">
-      <view class="credits-left">
-        <text class="credits-label">AI 积分</text>
-        <view class="credits-pill {{credits <= 3 ? 'low' : ''}}">
-          <text class="credits-num">⭐ {{credits}}{{creditLimit > 0 ? ' / ' + creditLimit : ''}}</text>
-        </view>
-      </view>
-      <view class="credits-right">
-        <view class="grammar-entry" bindtap="onFavoritesTap">
-          <text class="grammar-entry-text">★ 语法收藏</text>
-          <text class="grammar-count" wx:if="{{grammarCount > 0}}">{{grammarCount}}</text>
-          <text class="entry-chevron">›</text>
-        </view>
-      </view>
-    </view>
-
     <!-- Section header -->
     <view class="section-header">
       <text class="section-title">我的歌曲</text>

@@ -10,7 +10,6 @@ import {
   restoreCloudSongs,
   restoreCloudGrammars,
 } from '../../utils/storage'
-import { request } from '../../utils/request'
 import { API_BASE_URL, STORAGE_KEYS } from '../../constants/config'
 import type { SavedLyric } from '../../types/domain'
 
@@ -20,30 +19,21 @@ Page({
   data: {
     songs: [] as SavedLyric[],
     grammarCount: 0,
-    credits: 100,
-    creditLimit: null as number | null,
-    isLoggedIn: false,
     showWelcome: false,
     loginLoading: false,
     uploadingId: '',
   },
 
   onLoad() {
-    // Show welcome only on very first open
     if (!hasWelcomed()) {
       this.setData({ showWelcome: true })
     }
-    this.fetchCredits()
+    this.loadData()
+    this.restoreCloud()
   },
 
   onShow() {
-    // Refresh list every time page becomes visible (e.g. after returning from lyrics/add)
     this.loadData()
-    // Sync credits from globalData if already fetched
-    if (app.globalData.credits >= 0) {
-      this.setData({ credits: app.globalData.credits, creditLimit: app.globalData.creditLimit })
-    }
-    // Sync tab bar selected state
     this.getTabBar() && (this.getTabBar() as any).setData({ selected: 0 })
   },
 
@@ -53,24 +43,16 @@ Page({
     this.setData({ songs, grammarCount })
   },
 
-  fetchCredits() {
-    const openId = wx.getStorageSync('jlp_open_id')
-    if (!openId) {
-      return
-    }
-    request<{ credits: number }>('/api/credits')
-      .then((res) => {
-        const credits = res.data.credits
-        if (typeof credits !== 'number') return
-        app.globalData.credits = credits
-        this.setData({ credits, isLoggedIn: true })
-        // Restore cloud data after confirmed login
-        restoreCloudSongs().then(() => this.loadData())
-        restoreCloudGrammars().then(() => {
-          this.setData({ grammarCount: getSavedGrammars().length })
-        })
-      })
-      .catch(() => {})
+  restoreCloud() {
+    if (!app.globalData.openId) return
+    restoreCloudSongs().then(() => this.loadData())
+    restoreCloudGrammars().then(() => {
+      this.setData({ grammarCount: getSavedGrammars().length })
+    })
+  },
+
+  onLoginReady() {
+    this.restoreCloud()
   },
 
   // ── Welcome ──────────────────────────────────────────────
@@ -120,7 +102,6 @@ Page({
     const song = this.data.songs.find((s) => s.id === id)
     if (!song) return
 
-    // Store in globalData for the lyrics page
     app.globalData.currentSongId = song.id
     app.globalData.currentSong = song
     app.globalData.currentResult = song.parsedResult || null
@@ -169,7 +150,6 @@ Page({
       success: (res) => {
         if (res.confirm) {
           deleteSong(id)
-          // If this was the current song, clear globalData
           if (app.globalData.currentSongId === id) {
             app.globalData.currentSongId = null
             app.globalData.currentSong = null

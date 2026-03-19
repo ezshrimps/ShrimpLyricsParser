@@ -8,8 +8,6 @@ interface RequestOptions {
 
 interface ApiResponse<T> {
   data: T
-  creditsRemaining: number
-  creditsLimit: number | null
 }
 
 function getOpenId(): string {
@@ -31,14 +29,7 @@ export function request<T>(
       }, options.headers),
       success(res) {
         if (res.statusCode >= 200 && res.statusCode < 300) {
-          const header = res.header as Record<string, string>
-          resolve({
-            data: res.data as T,
-            creditsRemaining: Number(header['X-Credits-Remaining'] ?? header['x-credits-remaining'] ?? -1),
-            creditsLimit: header['X-Credits-Limit'] != null
-              ? Number(header['X-Credits-Limit'])
-              : (header['x-credits-limit'] != null ? Number(header['x-credits-limit']) : null),
-          })
+          resolve({ data: res.data as T })
         } else {
           reject({ statusCode: res.statusCode, data: res.data })
         }

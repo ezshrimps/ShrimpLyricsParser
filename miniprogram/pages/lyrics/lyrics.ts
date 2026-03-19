@@ -24,8 +24,6 @@ Page({
     activeLineIndex: null as number | null,
     activeScrollTarget: '',
     alignModel: 'medium',
-    // Grammars
-    credits: 100,
     // Hovered grammar text (for furigana highlight)
     hoveredGrammarText: '',
   },
@@ -52,17 +50,9 @@ Page({
       timestamps,
       currentSongId: g.currentSongId,
       songTitle,
-      credits: g.credits,
     })
 
     this.setupAudio()
-  },
-
-  onShow() {
-    // Refresh credits from globalData
-    if (app.globalData.credits >= 0) {
-      this.setData({ credits: app.globalData.credits })
-    }
   },
 
   onUnload() {
@@ -196,9 +186,8 @@ Page({
     lineIndex: number
     units: GrammarUnit[]
     translation: string
-    creditsRemaining: number
   }>) {
-    const { lineIndex, units, translation, creditsRemaining } = e.detail
+    const { lineIndex, units, translation } = e.detail
     const result = this.data.result ? this.data.result.slice() : []
     if (result[lineIndex]) {
       result[lineIndex] = Object.assign({}, result[lineIndex], {
@@ -208,10 +197,6 @@ Page({
       this.setData({ result })
       if (this.data.currentSongId) updateParsedResult(this.data.currentSongId, result)
       app.globalData.currentResult = result
-    }
-    if (creditsRemaining >= 0) {
-      app.globalData.credits = creditsRemaining
-      this.setData({ credits: creditsRemaining })
     }
   },
 

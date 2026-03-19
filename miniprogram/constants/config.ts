@@ -15,6 +15,4 @@ export const ALIGN_MODELS = [
   { value: 'large-v2', label: 'large-v2 · 最准' },
 ] as const
 
-export const FREE_LINE_RATIO = 0.3
-
 export const MAX_LYRICS_CHARS = 20000

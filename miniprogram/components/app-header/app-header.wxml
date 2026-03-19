@@ -17,28 +17,11 @@
       </view>
     </view>
 
-    <!-- Right: credits + redeem + user -->
+    <!-- Right: login button -->
     <view class="header-right">
-
-      <!-- Credits capsule -->
-      <view
-        wx:if="{{credits >= 0}}"
-        class="credits-capsule {{lowCredits ? 'low' : ''}}"
-      >
-        <text class="credits-star">⭐</text>
-        <text class="credits-text">{{creditsText}}</text>
-      </view>
-
-      <!-- Redeem button (logged in only) -->
-      <view wx:if="{{isLoggedIn}}" class="redeem-btn" bindtap="onRedeem">
-        <text class="redeem-text">兑换</text>
-      </view>
-
-      <!-- Login button (not logged in) -->
       <view wx:if="{{!isLoggedIn}}" class="login-btn" bindtap="onLogin">
         <text class="login-text">登录 / 注册</text>
       </view>
-
     </view>
   </view>
 </view>

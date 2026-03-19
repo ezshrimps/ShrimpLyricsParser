@@ -3,12 +3,9 @@
 
   <!-- Fixed header -->
   <app-header
-    credits="{{credits}}"
-    creditLimit="{{creditLimit}}"
     isLoggedIn="{{isLoggedIn}}"
     bindmenutoggle="onHeaderMenuToggle"
     bindnewsong="onHeaderNewSong"
-    bindredeem="onHeaderRedeem"
     bindlogin="onHeaderLogin"
     bindheightchange="onHeaderHeightChange"
   />
@@ -144,7 +141,6 @@
             timestamp="{{timestamps && timestamps[index] ? timestamps[index] : null}}"
             isActive="{{activeLineIndex === index}}"
             isPlaying="{{isPlaying}}"
-            credits="{{credits}}"
             hoveredGrammarText="{{hoveredGrammarText}}"
             bindgrammarloaded="onGrammarLoaded"
             bindgrammarstar="onGrammarStar"
@@ -161,7 +157,6 @@
     wx:if="{{inputModalOpen}}"
     isLoading="{{isLoading}}"
     progress="{{progress}}"
-    credits="{{credits}}"
     bindparsesearch="onParseSearch"
     bindparsepaste="onParsePaste"
     bindsavelyrics="onSaveLyrics"
@@ -171,12 +166,6 @@
   <welcome-modal
     wx:if="{{showWelcome}}"
     bindstart="onWelcomeStart"
-  />
-
-  <redeem-modal
-    wx:if="{{redeemOpen}}"
-    bindredeemed="onRedeemed"
-    bindclose="closeRedeemModal"
   />
 
 </view>

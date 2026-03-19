@@ -14,7 +14,6 @@ Component({
   properties: {
     isLoading: { type: Boolean, value: false },
     progress: { type: Number, value: 0 },
-    credits: { type: Number, value: 0 },
   },
 
   data: {

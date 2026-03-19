@@ -23,10 +23,6 @@ import type {
   SavedGrammar,
 } from '../../types/domain'
 
-interface ParseResponse {
-  result: ParsedResult[]
-}
-
 const app = getApp<IAppOption>()
 
 Page({
@@ -51,17 +47,13 @@ Page({
     sidebarOpen: false,
     inputModalOpen: false,
     showWelcome: false,
-    redeemOpen: false,
     hoveredGrammarText: '',
     headerTotalHeight: 52,
+    isLoggedIn: false,
     // Sidebar data
     savedSongs: [] as SavedLyric[],
     savedGrammars: [] as SavedGrammar[],
     sidebarActiveTab: 'songs',
-    // Credits
-    credits: -1,
-    creditLimit: null as number | null,
-    isLoggedIn: false,
   },
 
   // Non-reactive instance properties
@@ -71,16 +63,19 @@ Page({
   onLoad() {
     this.loadStorageData()
     this.setupAudioContext()
-    this.fetchCredits()
 
     const showWelcome = !hasWelcomed()
     this.setData({ showWelcome })
     if (!showWelcome) {
-      // Auto-open input modal if no saved songs
       const songs = getSavedSongs()
       if (songs.length === 0) {
         this.setData({ inputModalOpen: true })
       }
+    }
+
+    // Set isLoggedIn if already have openId
+    if (app.globalData.openId) {
+      this.setData({ isLoggedIn: true })
     }
   },
 
@@ -148,30 +143,6 @@ Page({
     }
   },
 
-  // ── Credits ──────────────────────────────────────────────────────────────
-
-  fetchCredits() {
-    request<{ remaining: number; limit: number | null; authenticated: boolean }>('/api/credits')
-      .then((res) => {
-        const { remaining, limit, authenticated } = res.data
-        app.globalData.credits = remaining
-        app.globalData.creditLimit = limit
-        this.setData({
-          credits: remaining,
-          creditLimit: limit,
-          isLoggedIn: authenticated,
-        })
-      })
-      .catch(() => {
-        // Silently fail — credits stay at -1 (not shown)
-      })
-  },
-
-  updateCredits(remaining: number) {
-    app.globalData.credits = remaining
-    this.setData({ credits: remaining })
-  },
-
   // ── Welcome modal ────────────────────────────────────────────────────────
 
   onWelcomeStart() {
@@ -233,7 +204,6 @@ Page({
       this.stopProgressSimulation(true)
 
       const result = res.data
-      if (res.creditsRemaining >= 0) this.updateCredits(res.creditsRemaining)
 
       // Auto-save
       const songTitle = title || (lines[0] || '未命名').slice(0, 30)
@@ -281,7 +251,6 @@ Page({
       this.stopProgressSimulation(true)
 
       const result = res.data
-      if (res.creditsRemaining >= 0) this.updateCredits(res.creditsRemaining)
 
       const songTitle = (lines[0] || '未命名').slice(0, 30)
       const id = nanoid()
@@ -339,9 +308,8 @@ Page({
     lineIndex: number
     units: GrammarUnit[]
     translation: string
-    creditsRemaining: number
   }>) {
-    const { lineIndex, units, translation, creditsRemaining } = e.detail
+    const { lineIndex, units, translation } = e.detail
     const result = this.data.result ? this.data.result.slice() : []
     if (result[lineIndex]) {
       result[lineIndex] = Object.assign({}, result[lineIndex], {
@@ -353,7 +321,6 @@ Page({
         updateParsedResult(this.data.currentSongId, result)
       }
     }
-    if (creditsRemaining >= 0) this.updateCredits(creditsRemaining)
   },
 
   onGrammarStar(e: WechatMiniprogram.CustomEvent<{ unit: GrammarUnit; sourceLine: string }>) {
@@ -396,7 +363,6 @@ Page({
       error: null,
     })
 
-    // Stop any playing audio
     const ctx = app.globalData.audioContext
     if (ctx) {
       ctx.stop()
@@ -464,15 +430,12 @@ Page({
     const { activeLineIndex, isPlaying } = this.data
 
     if (activeLineIndex === lineIndex && isPlaying) {
-      // Pause
       ctx.pause()
       this.setData({ isPlaying: false })
     } else if (activeLineIndex === lineIndex && !isPlaying) {
-      // Resume
       ctx.play()
       this.setData({ isPlaying: true })
     } else {
-      // Jump to line
       ctx.seek(timestamp.startTime)
       ctx.play()
       this.setData({ isPlaying: true, activeLineIndex: lineIndex })
@@ -528,7 +491,6 @@ Page({
         if (result && !this.data.timestamps) {
           this.alignAudio(filePath, result)
         } else {
-          // Just set audio src without realigning
           ctx.src = filePath
           this.setData({ isAligning: false })
         }
@@ -554,7 +516,6 @@ Page({
         if (this.data.currentSongId) {
           updateTimestamps(this.data.currentSongId, timestamps)
         }
-        // Update saved songs
         const songs = getSavedSongs()
         this.setData({ savedSongs: songs })
       })
@@ -570,25 +531,8 @@ Page({
     this.setData({ inputModalOpen: true, sidebarOpen: false })
   },
 
-  onHeaderRedeem() {
-    this.setData({ redeemOpen: true })
-  },
-
   onHeaderLogin() {
-    // WeChat miniprogram login is handled automatically at app launch
-    // Show a toast directing the user
     wx.showToast({ title: '已通过微信自动登录', icon: 'success' })
-    this.fetchCredits()
-  },
-
-  // ── Redeem modal ─────────────────────────────────────────────────────────
-
-  closeRedeemModal() {
-    this.setData({ redeemOpen: false })
-  },
-
-  onRedeemed(e: WechatMiniprogram.CustomEvent<{ newBalance: number }>) {
-    this.updateCredits(e.detail.newBalance)
   },
 
   // ── Header height ────────────────────────────────────────────────────────

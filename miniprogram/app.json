@@ -4,8 +4,7 @@
     "pages/profile/profile",
     "pages/lyrics/lyrics",
     "pages/add/add",
-    "pages/favorites/favorites",
-    "pages/recharge/recharge"
+    "pages/favorites/favorites"
   ],
   "tabBar": {
     "custom": true,

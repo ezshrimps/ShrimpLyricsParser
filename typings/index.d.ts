@@ -3,8 +3,6 @@
 interface IAppOption {
   globalData: {
     openId: string | null
-    credits: number
-    creditLimit: number | null
     audioContext: WechatMiniprogram.InnerAudioContext | null
     // Cross-page shared state
     currentSongId: string | null

@@ -55,37 +55,15 @@
     <block wx:elif="{{grammarError}}">
       <view class="grammar-trigger-left error">
         <text wx:if="{{grammarError === 'retry_free'}}" class="trigger-label">解析异常，点击免费重试 ↺</text>
-        <text wx:elif="{{grammarError === 'credits_empty'}}" class="trigger-label">今日积分已用完</text>
         <text wx:else class="trigger-label">解析失败，点击重试</text>
       </view>
     </block>
 
-    <!-- State: no credits -->
-    <block wx:elif="{{noCredits}}">
-      <view class="grammar-trigger-left disabled">
-        <text class="trigger-label">今日积分已用完</text>
-      </view>
-    </block>
-
-    <!-- State: default — free line -->
-    <block wx:elif="{{isFree}}">
-      <view class="grammar-trigger-left">
-        <text class="sparkle free-sparkle">✦</text>
-        <text class="trigger-label free-label">AI 解析语法</text>
-      </view>
-      <view class="free-badge">
-        <text class="free-badge-text">免费解析</text>
-      </view>
-    </block>
-
-    <!-- State: default — costs 1 credit -->
+    <!-- State: default -->
     <block wx:else>
       <view class="grammar-trigger-left">
         <text class="sparkle">✦</text>
-        <text class="trigger-label amber">AI 解析语法</text>
-      </view>
-      <view class="credit-badge">
-        <text>★ −3 积分</text>
+        <text class="trigger-label">AI 解析语法</text>
       </view>
     </block>
   </view>
